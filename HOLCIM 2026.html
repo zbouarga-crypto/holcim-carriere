@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%231a3a6b'/%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%232176c7' stroke-width='2'/%3E%3Crect x='15' y='52' width='55' height='20' rx='3' fill='%234a9fd4'/%3E%3Crect x='55' y='40' width='18' height='16' rx='3' fill='%234a9fd4'/%3E%3Crect x='57' y='43' width='14' height='9' rx='2' fill='%231a3a6b' opacity='.6'/%3E%3Ccircle cx='25' cy='75' r='8' fill='%230f1f3d'/%3E%3Ccircle cx='25' cy='75' r='4' fill='%235cb85c'/%3E%3Ccircle cx='62' cy='75' r='8' fill='%230f1f3d'/%3E%3Ccircle cx='62' cy='75' r='4' fill='%235cb85c'/%3E%3Cpath d='M77 42 Q83 50 77 58' fill='none' stroke='%235cb85c' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M81 37 Q90 50 81 63' fill='none' stroke='%235cb85c' stroke-width='2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%231a3a6b'/%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%232176c7' stroke-width='2'/%3E%3Crect x='15' y='52' width='55' height='20' rx='3' fill='%234a9fd4'/%3E%3Crect x='55' y='40' width='18' height='16' rx='3' fill='%234a9fd4'/%3E%3Crect x='57' y='43' width='14' height='9' rx='2' fill='%231a3a6b' opacity='.6'/%3E%3Ccircle cx='25' cy='75' r='8' fill='%230f1f3d'/%3E%3Ccircle cx='25' cy='75' r='4' fill='%235cb85c'/%3E%3Ccircle cx='62' cy='75' r='8' fill='%230f1f3d'/%3E%3Ccircle cx='62' cy='75' r='4' fill='%235cb85c'/%3E%3Cpath d='M77 42 Q83 50 77 58' fill='none' stroke='%235cb85c' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M81 37 Q90 50 81 63' fill='none' stroke='%235cb85c' stroke-width='2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarrièreRFID — Holcim Fès</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --navy:#0f1f3d;--blue:#1a4fa8;--blue-mid:#2563eb;--blue-light:#3b82f6;--blue-pale:#eff6ff;
+  --green:#16a34a;--green-light:#22c55e;--green-pale:#f0fdf4;
+  --orange:#ea580c;--orange-pale:#fff7ed;
+  --red:#dc2626;--red-pale:#fef2f2;
+  --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;
+  --gray-400:#94a3b8;--gray-500:#64748b;--gray-700:#334155;--gray-900:#0f172a;
+  --white:#ffffff;
+  --shadow-sm:0 1px 3px rgba(15,31,61,0.08),0 1px 2px rgba(15,31,61,0.06);
+  --shadow:0 4px 16px rgba(15,31,61,0.1),0 2px 6px rgba(15,31,61,0.06);
+  --shadow-lg:0 20px 48px rgba(15,31,61,0.16),0 8px 16px rgba(15,31,61,0.08);
+  --radius:10px;--radius-lg:16px;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-900);}
+
+/* ══ AUTH ══ */
+.auth-wrap{display:none;align-items:center;justify-content:center;min-height:100vh;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--blue-light) 100%);
+  position:relative;overflow:hidden;}
+.auth-wrap.show{display:flex;}
+.auth-wrap::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;
+  border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.2),transparent 70%);}
+.auth-wrap::after{content:'';position:absolute;bottom:-150px;left:-150px;width:400px;height:400px;
+  border-radius:50%;background:radial-gradient(circle,rgba(22,163,74,0.15),transparent 70%);}
+.auth-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  width:440px;max-width:95vw;padding:48px;position:relative;z-index:1;}
+.auth-logo{text-align:center;margin-bottom:32px;}
+.auth-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray-400);margin-top:8px;}
+.auth-title{font-size:22px;font-weight:800;color:var(--navy);text-align:center;margin-bottom:6px;}
+.auth-sub{font-size:13px;color:var(--gray-500);text-align:center;margin-bottom:28px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.4px;}
+.field input{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);
+  font-size:14px;font-family:var(--font);color:var(--gray-900);background:var(--gray-50);
+  transition:all .2s;outline:none;}
+.field input:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(37,99,235,0.1);background:var(--white);}
+.err-box{background:var(--red-pale);border:1px solid rgba(220,38,38,0.2);color:var(--red);
+  border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-bottom:16px;display:none;}
+.ok-box{background:var(--green-pale);border:1px solid rgba(22,163,74,0.2);color:var(--green);
+  border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-bottom:16px;display:none;}
+.btn-main{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);
+  color:var(--white);border:none;border-radius:var(--radius);font-size:15px;font-weight:700;
+  font-family:var(--font);cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(37,99,235,0.3);}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,0.4);}
+.btn-main:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.btn-ghost{width:100%;padding:12px;background:none;border:1.5px solid var(--gray-200);
+  border-radius:var(--radius);color:var(--gray-500);font-size:14px;font-weight:600;
+  font-family:var(--font);cursor:pointer;transition:all .2s;margin-top:10px;}
+.btn-ghost:hover{border-color:var(--blue-mid);color:var(--blue-mid);}
+.auth-link{text-align:center;font-size:13px;color:var(--gray-500);margin-top:20px;}
+.auth-link a{color:var(--blue-mid);font-weight:700;cursor:pointer;}
+.auth-link a:hover{text-decoration:underline;}
+.auth-footer{text-align:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--gray-200);
+  font-size:11px;color:var(--gray-400);}
+
+/* OTP inputs */
+.otp-wrap{display:flex;gap:10px;justify-content:center;margin:20px 0;}
+.otp-wrap input{width:50px;height:60px;text-align:center;font-size:24px;font-weight:700;
+  border:2px solid var(--gray-200);border-radius:var(--radius);font-family:var(--mono);
+  color:var(--navy);outline:none;transition:all .2s;background:var(--gray-50);}
+.otp-wrap input:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(37,99,235,0.1);background:var(--white);}
+
+/* ══ APP ══ */
+#app{display:none;flex-direction:column;height:100vh;}
+
+.topbar{background:var(--navy);display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:62px;box-shadow:0 2px 12px rgba(0,0,0,0.25);flex-shrink:0;}
+.tb-left{display:flex;align-items:center;gap:16px;}
+.tb-divider{width:1px;height:32px;background:rgba(255,255,255,0.15);}
+.tb-title{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.85);}
+.tb-right{display:flex;align-items:center;gap:14px;}
+.rfid-status{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;transition:all .3s;}
+.rfid-status.waiting{background:rgba(148,163,184,0.15);border:1px solid rgba(148,163,184,0.3);color:var(--gray-400);}
+.rfid-status.active{background:rgba(34,197,94,0.2);border:1px solid rgba(34,197,94,0.4);color:#4ade80;}
+.rfid-dot{width:7px;height:7px;border-radius:50%;}
+.rfid-status.waiting .rfid-dot{background:var(--gray-400);}
+.rfid-status.active .rfid-dot{background:#4ade80;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.clock-pill{font-family:var(--mono);font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);
+  background:rgba(255,255,255,0.08);padding:6px 12px;border-radius:20px;}
+.user-pill{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);padding:6px 14px;border-radius:20px;cursor:pointer;transition:background .2s;}
+.user-pill:hover{background:rgba(255,255,255,0.18);}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--green-light),var(--blue-light));
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--white);}
+.user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.9);}
+
+.layout{display:flex;flex:1;overflow:hidden;}
+
+.sidebar{width:224px;background:var(--white);border-right:1px solid var(--gray-200);
+  display:flex;flex-direction:column;flex-shrink:0;}
+.sb-section{padding:20px 16px 6px;font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gray-400);}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 20px;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--gray-500);border-left:3px solid transparent;
+  transition:all .15s;margin:1px 0;}
+.nav-item:hover{background:var(--gray-50);color:var(--blue-mid);}
+.nav-item.active{background:var(--blue-pale);color:var(--blue-mid);border-left-color:var(--blue-mid);}
+.nav-icon{font-size:16px;width:20px;text-align:center;}
+.sb-bottom{margin-top:auto;padding:16px;border-top:1px solid var(--gray-200);}
+.btn-logout{width:100%;padding:10px;background:none;border:1.5px solid var(--gray-200);
+  border-radius:var(--radius);color:var(--gray-500);font-size:13px;font-weight:700;
+  font-family:var(--font);cursor:pointer;transition:all .2s;}
+.btn-logout:hover{border-color:var(--red);color:var(--red);background:var(--red-pale);}
+
+.main{flex:1;overflow-y:auto;padding:28px;background:var(--gray-50);}
+.page{display:none;animation:fadeIn .2s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{margin-bottom:26px;}
+.ph h1{font-size:26px;font-weight:800;color:var(--navy);}
+.ph p{font-size:13px;color:var(--gray-500);margin-top:4px;}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+.kpi{background:var(--white);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm);
+  border:1px solid var(--gray-200);position:relative;overflow:hidden;}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.kpi.blue::after{background:var(--blue-mid);}
+.kpi.green::after{background:var(--green);}
+.kpi.orange::after{background:var(--orange);}
+.kpi.navy::after{background:var(--navy);}
+.kpi-icon{font-size:26px;margin-bottom:12px;}
+.kpi-val{font-size:38px;font-weight:800;color:var(--navy);line-height:1;font-family:var(--mono);}
+.kpi-lbl{font-size:12px;font-weight:600;color:var(--gray-500);margin-top:5px;letter-spacing:.3px;}
+
+/* Cards */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+.card{background:var(--white);border-radius:var(--radius-lg);padding:22px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);}
+.card-title{font-size:12px;font-weight:700;color:var(--gray-500);letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--gray-200);}
+
+/* Gradin items */
+.gradin-list{display:flex;flex-direction:column;gap:10px;}
+.gi{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--radius);
+  background:var(--gray-50);border:1px solid var(--gray-200);transition:all .2s;}
+.gi.pulse{animation:pulse-anim .4s ease;}
+@keyframes pulse-anim{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+.gi-badge{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:15px;color:var(--white);flex-shrink:0;}
+.gi-name{font-weight:700;font-size:14px;color:var(--navy);}
+.gi-sub{font-size:12px;color:var(--gray-400);margin-top:2px;}
+.gi-count{font-size:30px;font-weight:800;color:var(--navy);font-family:var(--mono);}
+
+/* Progress bars */
+.prog-list{display:flex;flex-direction:column;gap:12px;}
+.prog-row{display:flex;align-items:center;gap:12px;}
+.prog-lbl{font-size:12px;font-weight:700;width:24px;flex-shrink:0;}
+.prog-track{flex:1;height:8px;background:var(--gray-100);border-radius:4px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:4px;transition:width .5s ease;}
+.prog-num{font-size:13px;font-weight:700;color:var(--navy);width:30px;text-align:right;font-family:var(--mono);}
+
+/* Last detection */
+.last-det{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--blue-pale),var(--green-pale));
+  border:1px solid rgba(37,99,235,0.12);margin-top:16px;}
+.ld-icon{font-size:26px;}
+.ld-main{font-size:15px;font-weight:700;color:var(--navy);}
+.ld-sub{font-size:12px;color:var(--gray-500);margin-top:2px;}
+.ld-time{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--blue-mid);}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;}
+.tbl th{background:var(--gray-50);padding:11px 16px;text-align:left;font-size:11px;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray-500);
+  border-bottom:2px solid var(--gray-200);}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--gray-200);color:var(--gray-700);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(37,99,235,0.03);}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:.3px;}
+
+/* RFID Config */
+.rfid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:18px;}
+.tag-card{background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius);
+  padding:14px;cursor:pointer;transition:all .2s;}
+.tag-card:hover{border-color:var(--blue-mid);background:var(--blue-pale);}
+.tag-card.assigned{border-color:var(--green);background:var(--green-pale);}
+.tag-id{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--navy);}
+.tag-info{font-size:12px;color:var(--gray-500);margin-top:4px;}
+
+/* Analytics */
+.chart-wrap{position:relative;height:240px;margin-top:8px;}
+canvas{max-width:100%;}
+
+/* Export section */
+.export-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.date-input{padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);
+  font-size:14px;font-family:var(--font);color:var(--gray-900);outline:none;background:var(--white);}
+.date-input:focus{border-color:var(--blue-mid);}
+.btn-export{padding:10px 20px;background:var(--green);color:var(--white);border:none;
+  border-radius:var(--radius);font-size:14px;font-weight:700;font-family:var(--font);
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.btn-export:hover{background:var(--green-light);transform:translateY(-1px);}
+
+/* Toast */
+.toast{position:fixed;top:72px;right:24px;background:var(--navy);color:var(--white);
+  padding:13px 22px;border-radius:var(--radius);font-size:14px;font-weight:600;
+  opacity:0;transform:translateY(-8px);transition:all .3s;pointer-events:none;z-index:999;
+  box-shadow:var(--shadow);}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* RFID Flash overlay */
+.rfid-flash{position:fixed;inset:0;background:rgba(34,197,94,0.12);pointer-events:none;
+  opacity:0;transition:opacity .3s;z-index:998;}
+.rfid-flash.show{opacity:1;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:3px;}
+
+
+/* ══ ROLE-BASED UI ══ */
+.role-responsable .chef-only { display: none !important; }
+.role-chef .resp-only { display: none !important; }
+.role-chef #nb-dashboard, .role-chef #nb-camions, .role-chef #nb-journal,
+.role-chef #nb-analytics, .role-chef #nb-rfid, .role-chef #nb-params,
+.role-chef #nb-export, .role-chef .sb-section:first-of-type,
+.role-chef .sb-section:nth-of-type(2) { display: none !important; }
+.role-pill { display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:20px; }
+.role-pill.responsable { background:rgba(37,99,235,0.2);color:#93c5fd; }
+.role-pill.chef { background:rgba(22,163,74,0.2);color:#86efac; }
+.suivi-table { width:100%;border-collapse:collapse;font-size:13px;margin-top:8px; }
+.suivi-table th { background:var(--gray-50);padding:10px 14px;text-align:left;font-size:11px;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray-500);
+  border-bottom:2px solid var(--gray-200); }
+.suivi-table td { padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700); }
+.suivi-table tr:hover td { background:var(--gray-50); }
+.check-done { color:var(--green);font-weight:800;font-size:15px; }
+.check-pending { color:#dc2626;font-weight:800;font-size:15px; }
+
+/* ══ MAINTENANCE MODULE ══ */
+.alert-bell{position:relative;cursor:pointer;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;padding:6px 13px;display:flex;align-items:center;gap:7px;transition:all .2s;}
+.alert-bell:hover{background:rgba(255,255,255,0.2);}
+.alert-bell.has-alerts{background:rgba(220,38,38,0.25);border-color:rgba(220,38,38,0.5);animation:bell-shake 2s infinite;}
+@keyframes bell-shake{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-8deg)}96%{transform:rotate(8deg)}99%{transform:rotate(-4deg)}}
+.alert-count{background:#dc2626;color:white;font-size:10px;font-weight:900;padding:2px 6px;
+  border-radius:10px;min-width:18px;text-align:center;line-height:1.4;}
+.alert-panel{position:fixed;top:68px;right:16px;width:380px;background:var(--white);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);border:1px solid var(--gray-200);z-index:900;display:none;max-height:500px;overflow-y:auto;}
+.alert-panel.open{display:block;animation:fadeIn .15s ease;}
+.alert-panel-header{padding:16px 20px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;}
+.alert-panel-header h3{font-size:14px;font-weight:800;color:var(--navy);}
+.alert-item{padding:14px 20px;border-bottom:1px solid var(--gray-100);display:flex;gap:12px;align-items:flex-start;transition:background .15s;cursor:pointer;}
+.alert-item:hover{background:var(--gray-50);}
+.alert-item.urgent .ai-dot{background:#dc2626;}
+.alert-item.warning .ai-dot{background:#ea580c;}
+.alert-item.info .ai-dot{background:#2563eb;}
+.ai-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.ai-title{font-size:13px;font-weight:700;color:var(--navy);}
+.ai-sub{font-size:12px;color:var(--gray-500);margin-top:2px;}
+.ai-time{font-size:11px;color:var(--gray-400);margin-top:4px;font-family:var(--mono);}
+.btn-ack{font-size:11px;font-weight:700;color:var(--blue-mid);background:var(--blue-pale);
+  border:none;border-radius:6px;padding:3px 9px;cursor:pointer;margin-top:6px;transition:all .15s;}
+.btn-ack:hover{background:var(--blue-mid);color:white;}
+
+/* Maintenance task cards */
+.maint-section{margin-bottom:24px;}
+.maint-section-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--gray-100);}
+.task-card{background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:18px;margin-bottom:10px;display:flex;align-items:flex-start;gap:16px;transition:all .2s;position:relative;}
+.task-card:hover{box-shadow:var(--shadow);}
+.task-card.overdue{border-color:#fca5a5;background:#fff5f5;}
+.task-card.due-soon{border-color:#fed7aa;background:#fff8f0;}
+.task-card.ok{border-color:#bbf7d0;background:#f0fdf4;}
+.task-card.done-today{border-color:#86efac;background:#dcfce7;opacity:.75;}
+.task-check{width:26px;height:26px;border-radius:8px;border:2.5px solid var(--gray-300);flex-shrink:0;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;margin-top:2px;}
+.task-check.checked{background:var(--green);border-color:var(--green);color:white;}
+.task-check:hover:not(.checked){border-color:var(--green);background:var(--green-pale);}
+.task-title{font-size:14px;font-weight:700;color:var(--navy);}
+.task-meta{font-size:12px;color:var(--gray-500);margin-top:3px;}
+.task-equip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:20px;margin-top:6px;}
+.task-due{font-size:12px;font-weight:700;margin-top:5px;}
+.task-due.overdue{color:#dc2626;}
+.task-due.due-soon{color:#ea580c;}
+.task-due.ok{color:var(--green);}
+.task-history{font-size:11px;color:var(--gray-400);margin-top:4px;font-family:var(--mono);}
+.task-status-badge{position:absolute;top:14px;right:16px;font-size:10px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
+.task-status-badge.overdue{background:#fee2e2;color:#dc2626;}
+.task-status-badge.due-soon{background:#ffedd5;color:#ea580c;}
+.task-status-badge.ok{background:#dcfce7;color:#16a34a;}
+.task-status-badge.done{background:#f0fdf4;color:#16a34a;}
+
+/* Defaillance cards */
+.def-card{background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:16px 20px;margin-bottom:10px;transition:all .2s;}
+.def-card:hover{box-shadow:var(--shadow);}
+.def-card.critique{border-left:4px solid #dc2626;}
+.def-card.majeure{border-left:4px solid #ea580c;}
+.def-card.mineure{border-left:4px solid #eab308;}
+.def-card.resolue{border-left:4px solid var(--green);opacity:.7;}
+.def-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.def-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  padding:3px 10px;border-radius:20px;}
+.def-badge.critique{background:#fee2e2;color:#dc2626;}
+.def-badge.majeure{background:#ffedd5;color:#ea580c;}
+.def-badge.mineure{background:#fef9c3;color:#a16207;}
+.def-badge.resolue{background:#dcfce7;color:#16a34a;}
+.def-title{font-size:14px;font-weight:800;color:var(--navy);}
+.def-meta{font-size:12px;color:var(--gray-500);}
+.def-action{font-size:12px;color:var(--gray-700);margin-top:6px;padding:8px 12px;
+  background:var(--gray-50);border-radius:8px;border:1px solid var(--gray-200);}
+.btn-resolve{font-size:12px;font-weight:700;color:var(--green);background:var(--green-pale);
+  border:1.5px solid rgba(22,163,74,0.3);border-radius:8px;padding:6px 14px;cursor:pointer;
+  transition:all .15s;margin-top:8px;}
+.btn-resolve:hover{background:var(--green);color:white;}
+.btn-def-add{padding:11px 22px;background:linear-gradient(135deg,#dc2626,#ea580c);color:white;
+  border:none;border-radius:var(--radius);font-size:14px;font-weight:700;font-family:var(--font);
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(220,38,38,0.3);}
+.btn-def-add:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(220,38,38,0.4);}
+
+/* KPI maintenance */
+.maint-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.maint-kpi{background:var(--white);border-radius:var(--radius-lg);padding:18px 20px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);position:relative;overflow:hidden;}
+.maint-kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.maint-kpi.red::after{background:#dc2626;}
+.maint-kpi.orange::after{background:#ea580c;}
+.maint-kpi.green::after{background:var(--green);}
+.maint-kpi.blue::after{background:var(--blue-mid);}
+.maint-kpi-val{font-size:34px;font-weight:800;color:var(--navy);font-family:var(--mono);}
+.maint-kpi-lbl{font-size:11px;font-weight:600;color:var(--gray-500);margin-top:4px;}
+.maint-kpi-icon{font-size:22px;margin-bottom:8px;}
+
+/* Modal overlay shared */
+.m-overlay{position:fixed;inset:0;background:rgba(10,20,40,0.6);display:none;
+  align-items:center;justify-content:center;z-index:600;backdrop-filter:blur(3px);}
+.m-overlay.open{display:flex;}
+.m-box{background:var(--white);border-radius:var(--radius-lg);padding:36px;
+  width:460px;max-width:95vw;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto;}
+.m-title{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:22px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE LOGIN
+════════════════════════════════════════════ -->
+<div class="auth-wrap" id="pg-login">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg width="180" height="52" viewBox="0 0 190 56" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#29abe2"/><stop offset="100%" stop-color="#1a6db5"/></linearGradient>
+          <linearGradient id="gg1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6ab536"/><stop offset="100%" stop-color="#3d9140"/></linearGradient>
+        </defs>
+        <circle cx="34" cy="17" r="14" fill="url(#bg1)"/><circle cx="20" cy="39" r="14" fill="url(#gg1)"/>
+        <rect x="16" y="14" width="6" height="28" rx="1.5" fill="white"/><rect x="32" y="14" width="6" height="28" rx="1.5" fill="white"/>
+        <rect x="16" y="25" width="22" height="6" rx="1.5" fill="white"/>
+        <text x="60" y="38" font-family="DM Sans,Arial" font-weight="800" font-size="26" fill="#0f1f3d" letter-spacing="1">HOLCIM</text>
+      </svg>
+      <div class="auth-badge">CarrièreRFID — Système de traçabilité</div>
+    </div>
+    <div class="auth-title">Connexion</div>
+    <div class="auth-sub">Accès réservé au personnel autorisé</div>
+    <div class="field"><label>Adresse e-mail</label><input type="email" id="li-email" placeholder="prenom.nom@holcim.com"></div>
+    <div class="field"><label>Mot de passe</label><input type="password" id="li-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="err-box" id="li-err">Email ou mot de passe incorrect.</div>
+    <button class="btn-main" onclick="doLogin()">Se connecter</button>
+    <div class="auth-link">Pas encore de compte ? <a onclick="showAuth('pg-register')">Créer un compte</a></div>
+    <div class="auth-footer" style="margin-top:16px;">
+  <div style="margin-top:10px;">© 2026 Holcim Maroc — CarrièreRFID v2.0</div>
+</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE REGISTER
+════════════════════════════════════════════ -->
+<div class="auth-wrap" id="pg-register">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg width="160" height="46" viewBox="0 0 190 56" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#29abe2"/><stop offset="100%" stop-color="#1a6db5"/></linearGradient>
+          <linearGradient id="gg2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6ab536"/><stop offset="100%" stop-color="#3d9140"/></linearGradient>
+        </defs>
+        <circle cx="34" cy="17" r="14" fill="url(#bg2)"/><circle cx="20" cy="39" r="14" fill="url(#gg2)"/>
+        <rect x="16" y="14" width="6" height="28" rx="1.5" fill="white"/><rect x="32" y="14" width="6" height="28" rx="1.5" fill="white"/>
+        <rect x="16" y="25" width="22" height="6" rx="1.5" fill="white"/>
+        <text x="60" y="38" font-family="DM Sans,Arial" font-weight="800" font-size="26" fill="#0f1f3d" letter-spacing="1">HOLCIM</text>
+      </svg>
+      <div class="auth-badge">CarrièreRFID — Système de traçabilité</div>
+    </div>
+    <div class="auth-title">Créer un compte</div>
+    <div class="auth-sub">Remplissez vos informations ci-dessous</div>
+    <div class="field"><label>Prénom & Nom</label><input type="text" id="rg-name" placeholder="Ex: Mohammed Alami"></div>
+    <div class="field"><label>Adresse e-mail</label><input type="email" id="rg-email" placeholder="prenom.nom@holcim.com"></div>
+    <div class="field"><label>Mot de passe</label><input type="password" id="rg-pass" placeholder="Minimum 6 caractères"></div>
+    <div class="field"><label>Confirmer le mot de passe</label><input type="password" id="rg-pass2" placeholder="••••••••"></div>
+    <div class="field">
+      <label>Rôle</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <div id="role-card-resp" onclick="selectRole('responsable')" style="cursor:pointer;border:2px solid var(--blue-mid);border-radius:var(--radius);padding:12px 10px;text-align:center;background:var(--blue-pale);transition:all .2s;">
+          <div style="font-size:22px;margin-bottom:4px;">📊</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue-mid);">Responsable</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">Accès complet</div>
+        </div>
+        <div id="role-card-chef" onclick="selectRole('chef')" style="cursor:pointer;border:2px solid var(--gray-200);border-radius:var(--radius);padding:12px 10px;text-align:center;background:var(--gray-50);transition:all .2s;">
+          <div style="font-size:22px;margin-bottom:4px;">🔧</div>
+          <div style="font-size:13px;font-weight:700;color:var(--gray-500);">Chef de carrière</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">Maintenance</div>
+        </div>
+      </div>
+      <input type="hidden" id="rg-role" value="responsable">
+    </div>
+    <div class="err-box" id="rg-err"></div>
+    <button class="btn-main" id="rg-btn" onclick="doRegister()">Envoyer le code de vérification</button>
+    <div class="auth-link">Déjà un compte ? <a onclick="showAuth('pg-login')">Se connecter</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE VERIFY OTP
+════════════════════════════════════════════ -->
+<div class="auth-wrap" id="pg-verify">
+  <div class="auth-card">
+    <div style="text-align:center;font-size:52px;margin-bottom:12px;">📧</div>
+    <div class="auth-title">Vérification e-mail</div>
+    <div class="auth-sub">Un code à 6 chiffres a été envoyé à</div>
+    <div style="text-align:center;font-size:15px;font-weight:700;color:var(--blue-mid);margin-bottom:20px;" id="verify-mail"></div>
+    <div class="otp-wrap" id="otp-inputs">
+      <input type="text" maxlength="1" oninput="otpInput(this,0)" onkeydown="otpKey(event,0)">
+      <input type="text" maxlength="1" oninput="otpInput(this,1)" onkeydown="otpKey(event,1)">
+      <input type="text" maxlength="1" oninput="otpInput(this,2)" onkeydown="otpKey(event,2)">
+      <input type="text" maxlength="1" oninput="otpInput(this,3)" onkeydown="otpKey(event,3)">
+      <input type="text" maxlength="1" oninput="otpInput(this,4)" onkeydown="otpKey(event,4)">
+      <input type="text" maxlength="1" oninput="otpInput(this,5)" onkeydown="otpKey(event,5)">
+    </div>
+    <div class="err-box" id="vy-err">Code incorrect. Veuillez réessayer.</div>
+    <div class="ok-box" id="vy-ok">✅ Compte créé avec succès ! Connexion en cours...</div>
+    <button class="btn-main" onclick="doVerify()">Valider le code</button>
+    <button class="btn-ghost" onclick="showAuth('pg-register')">← Retour</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     APP
+════════════════════════════════════════════ -->
+<div id="app" style="display:none;flex-direction:column;height:100vh;">
+  <div class="topbar">
+    <div class="tb-left">
+      <svg width="100" height="30" viewBox="0 0 190 56" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#29abe2"/><stop offset="100%" stop-color="#1a6db5"/></linearGradient>
+          <linearGradient id="gg3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6ab536"/><stop offset="100%" stop-color="#3d9140"/></linearGradient>
+        </defs>
+        <circle cx="34" cy="17" r="14" fill="url(#bg3)"/><circle cx="20" cy="39" r="14" fill="url(#gg3)"/>
+        <rect x="16" y="14" width="6" height="28" rx="1.5" fill="white"/><rect x="32" y="14" width="6" height="28" rx="1.5" fill="white"/>
+        <rect x="16" y="25" width="22" height="6" rx="1.5" fill="white"/>
+        <text x="60" y="38" font-family="DM Sans,Arial" font-weight="800" font-size="26" fill="white" letter-spacing="1">HOLCIM</text>
+      </svg>
+      <div class="tb-divider"></div>
+        <select id="borne-select" title="Borne RFID active" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:white;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;font-family:var(--font);outline:none;cursor:pointer;">
+          <option value="g1" style="color:#000;">⛏️ Borne #1 — Gradin 1</option>
+          <option value="g2" style="color:#000;">⛏️ Borne #2 — Gradin 2</option>
+          <option value="g3" style="color:#000;">⛏️ Borne #3 — Gradin 3</option>
+        </select>
+      <div class="tb-title">Carrière RFID</div>
+    </div>
+    <div class="tb-right">
+      <div class="alert-bell" id="alert-bell" onclick="toggleAlertPanel()" title="Alertes maintenance">
+        <span style="font-size:16px;">🔔</span>
+        <span class="alert-count" id="alert-count" style="display:none;">0</span>
+      </div>
+      <div class="rfid-status waiting" id="rfid-status">
+        <div class="rfid-dot"></div>
+        <span id="rfid-status-txt">En attente RFID</span>
+      </div>
+      <div class="clock-pill" id="live-clock">--:--:--</div>
+      <div class="user-pill">
+        <div class="avatar" id="user-av">A</div>
+        <span class="user-name" id="user-nm">Admin</span><span class="role-pill" id="role-pill">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sb-section resp-only">Principal</div>
+      <div class="nav-item active resp-only" id="nb-dashboard" class="nav-item resp-only" onclick="goPage('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+      <div class="nav-item resp-only" id="nb-camions" onclick="goPage('camions')"><span class="nav-icon">🚛</span> Camions</div>
+      <div class="nav-item resp-only" id="nb-journal" onclick="goPage('journal')"><span class="nav-icon">📋</span> Journal RFID</div>
+      <div class="sb-section resp-only">Analyse & Config</div>
+      <div class="nav-item resp-only" id="nb-analytics" onclick="goPage('analytics')"><span class="nav-icon">📈</span> Analyses</div>
+      <div class="nav-item resp-only" id="nb-rfid" onclick="goPage('rfid')"><span class="nav-icon">📡</span> Config RFID</div>
+      <div class="nav-item resp-only" id="nb-params" onclick="goPage('params')"><span class="nav-icon">⚙️</span> Paramètres</div>
+      <div class="nav-item resp-only" id="nb-export" onclick="goPage('export')"><span class="nav-icon">📥</span> Export Excel</div>
+      <div class="sb-section">Maintenance</div>
+      <div class="nav-item" id="nb-maintenance" onclick="goPage('maintenance')"><span class="nav-icon">🔧</span> Plan Préventif <span id="maint-badge" style="display:none;background:#dc2626;color:white;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:auto;">0</span></div>
+      <div class="nav-item" id="nb-defaillances" onclick="goPage('defaillances')"><span class="nav-icon">⚠️</span> Défaillances</div>
+      <div class="sb-bottom">
+        <button class="btn-logout" onclick="doLogout()">🚪 Se déconnecter</button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div class="page active" id="page-dashboard">
+        <div class="ph"><h1>Dashboard</h1><p id="dash-date">—</p></div>
+        <div class="kpi-grid">
+          <div class="kpi blue"><div class="kpi-icon">🚛</div><div class="kpi-val" id="kpi-total">0</div><div class="kpi-lbl">Total voyages</div></div>
+          <div class="kpi green"><div class="kpi-icon">✅</div><div class="kpi-val" id="kpi-active">0</div><div class="kpi-lbl">Camions actifs</div></div>
+          <div class="kpi orange"><div class="kpi-icon">📡</div><div class="kpi-val">3</div><div class="kpi-lbl">Bornes RFID</div></div>
+          <div class="kpi navy"><div class="kpi-icon">⛏️</div><div class="kpi-val">3</div><div class="kpi-lbl">Gradins actifs</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">⛏️ Voyages par gradin</div>
+            <div class="gradin-list">
+              <div class="gi" id="gi-1"><div class="gi-badge" style="background:#1a4fa8">G1</div><div style="flex:1"><div class="gi-name">Gradin 1</div><div class="gi-sub">Borne RFID #1</div></div><div class="gi-count" id="gc1">0</div></div>
+              <div class="gi" id="gi-2"><div class="gi-badge" style="background:#16a34a">G2</div><div style="flex:1"><div class="gi-name">Gradin 2</div><div class="gi-sub">Borne RFID #2</div></div><div class="gi-count" id="gc2">0</div></div>
+              <div class="gi" id="gi-3"><div class="gi-badge" style="background:#3b82f6">G3</div><div style="flex:1"><div class="gi-name">Gradin 3</div><div class="gi-sub">Borne RFID #3</div></div><div class="gi-count" id="gc3">0</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 Répartition</div>
+            <div class="prog-list">
+              <div class="prog-row"><div class="prog-lbl" style="color:#1a4fa8">G1</div><div class="prog-track"><div class="prog-bar" id="pb1" style="width:0%;background:#1a4fa8"></div></div><div class="prog-num" id="pn1">0</div></div>
+              <div class="prog-row"><div class="prog-lbl" style="color:#16a34a">G2</div><div class="prog-track"><div class="prog-bar" id="pb2" style="width:0%;background:#16a34a"></div></div><div class="prog-num" id="pn2">0</div></div>
+              <div class="prog-row"><div class="prog-lbl" style="color:#3b82f6">G3</div><div class="prog-track"><div class="prog-bar" id="pb3" style="width:0%;background:#3b82f6"></div></div><div class="prog-num" id="pn3">0</div></div>
+            </div>
+            <div id="last-det" style="display:none;" class="last-det">
+              <div class="ld-icon">🚛</div>
+              <div style="flex:1"><div class="ld-main" id="ld-main">—</div><div class="ld-sub" id="ld-sub">—</div></div>
+              <div class="ld-time" id="ld-time">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CAMIONS ══ -->
+      <div class="page" id="page-camions">
+        <div class="ph"><h1>Camions</h1><p>État en temps réel — 8 camions enregistrés</p></div>
+        <div class="card">
+          <div class="card-title">🚛 Tableau de bord camions</div>
+          <table class="tbl"><thead><tr><th>Camion</th><th>Tag RFID</th><th>Voyages</th><th>Dernier gradin</th><th>Dernière heure</th><th>Statut</th></tr></thead>
+          <tbody id="camions-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ══ JOURNAL ══ -->
+      <div class="page" id="page-journal">
+        <div class="ph"><h1>Journal RFID</h1><p id="log-count">Aucune détection enregistrée</p></div>
+        <div class="card">
+          <div class="card-title">📋 Historique des passages</div>
+          <table class="tbl"><thead><tr><th>#</th><th>Date</th><th>Heure</th><th>Camion</th><th>Gradin</th><th>Tag ID</th></tr></thead>
+          <tbody id="log-tbody"><tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:32px;">Aucune donnée — en attente de détection RFID</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <!-- ══ ANALYTICS ══ -->
+      <div class="page" id="page-analytics">
+        <div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div><h1>Analyses</h1><p>Tableau de bord analytique des flux de matières premières</p></div>
+          <div style="display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow-sm);">
+            <span style="font-size:13px;font-weight:700;color:var(--navy);">📅 Période :</span>
+            <select id="analytics-filter" onchange="applyAnalyticsFilter()" style="border:1.5px solid var(--gray-200);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;font-family:var(--font);color:var(--gray-900);background:var(--gray-50);outline:none;cursor:pointer;">
+              <option value="today">Aujourd'hui</option>
+              <option value="week">Cette semaine</option>
+              <option value="month">Ce mois</option>
+              <option value="custom">Mois spécifique…</option>
+            </select>
+            <input type="month" id="analytics-month-pick" style="display:none;border:1.5px solid var(--blue-mid);border-radius:8px;padding:6px 12px;font-size:13px;font-family:var(--font);color:var(--gray-900);background:var(--white);outline:none;" onchange="applyAnalyticsFilter()">
+            <span id="analytics-filter-label" style="font-size:12px;font-weight:700;color:var(--blue-mid);background:var(--blue-pale);padding:4px 10px;border-radius:20px;white-space:nowrap;"></span>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">📊 Voyages par gradin — Aujourd'hui</div>
+            <div class="chart-wrap"><canvas id="chart-gradin"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">🚛 Voyages par camion</div>
+            <div class="chart-wrap"><canvas id="chart-camion"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📈 Évolution des voyages dans le temps</div>
+          <div style="position:relative;height:200px;"><canvas id="chart-timeline"></canvas></div>
+        </div>
+        <div class="two-col" style="margin-top:18px;">
+          <div class="card">
+            <div class="card-title">📋 Résumé journalier</div>
+            <table class="tbl"><thead><tr><th>Indicateur</th><th>Valeur</th></tr></thead>
+            <tbody id="summary-tbody"></tbody></table>
+          </div>
+          <div class="card">
+            <div class="card-title">⚡ Heure de pointe</div>
+            <div style="position:relative;height:160px;"><canvas id="chart-hours"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PARAMS ══ -->
+      <div class="page" id="page-params">
+        <div class="ph"><h1>Paramètres</h1><p>Gestion et réinitialisation des données</p></div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">🔄 Réinitialisation</div>
+          <p style="font-size:14px;color:var(--gray-500);margin-bottom:16px;">Supprime toutes les données de passages enregistrées. Les associations de tags RFID sont conservées.</p>
+          <button onclick="resetAllData()" style="padding:12px 24px;background:#dc2626;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">🗑️ Réinitialiser toutes les données</button>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">🗑️ Supprimer les tags RFID</div>
+          <p style="font-size:14px;color:var(--gray-500);margin-bottom:16px;">Supprime toutes les associations de tags RFID configurées.</p>
+          <button onclick="resetTags()" style="padding:12px 24px;background:#ea580c;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">🗑️ Supprimer tous les tags</button>
+        </div>
+        <div class="card">
+          <div class="card-title">🔧 Réinitialisation — Maintenance préventive</div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="padding:16px;background:var(--orange-pale);border:1px solid rgba(234,88,12,0.2);border-radius:var(--radius);">
+              <div style="font-size:14px;font-weight:700;color:var(--orange);margin-bottom:6px;">📋 Remettre les tâches par défaut</div>
+              <p style="font-size:13px;color:var(--gray-500);margin-bottom:12px;">Supprime toutes les tâches personnalisées et recharge les 10 tâches originales. L'historique des validations sera aussi effacé.</p>
+              <button onclick="resetMaintTasks()" style="padding:10px 20px;background:var(--orange);color:white;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">🔄 Remettre les tâches par défaut</button>
+            </div>
+            <div style="padding:16px;background:var(--blue-pale);border:1px solid rgba(37,99,235,0.2);border-radius:var(--radius);">
+              <div style="font-size:14px;font-weight:700;color:var(--blue-mid);margin-bottom:6px;">🗑️ Effacer l'historique des validations</div>
+              <p style="font-size:13px;color:var(--gray-500);margin-bottom:12px;">Remet à zéro toutes les dates de dernière réalisation et l'historique des validations. Les tâches sont conservées.</p>
+              <button onclick="resetMaintHistory()" style="padding:10px 20px;background:var(--blue-mid);color:white;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">🗑️ Effacer l'historique</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CONFIG RFID ══ -->
+      <div class="page" id="page-rfid">
+        <div class="ph"><h1>Configuration RFID</h1><p>Associez chaque tag RFID à un camion — le gradin est détecté automatiquement par la borne</p></div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">📡 Comment ça fonctionne</div>
+          <p style="font-size:14px;color:var(--gray-500);line-height:1.7;">
+            Branchez votre lecteur RFID USB au PC. Lorsqu'un tag est approché du lecteur, son identifiant est automatiquement capturé et associé au camion et au gradin configurés ci-dessous. Chaque passage est alors enregistré en temps réel dans le journal.
+          </p>
+          <div style="margin-top:14px;padding:12px 16px;background:var(--blue-pale);border-radius:var(--radius);border:1px solid rgba(37,99,235,0.15);">
+            <div style="font-size:13px;font-weight:700;color:var(--blue-mid);">💡 Dernier tag détecté</div>
+            <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--navy);margin-top:4px;" id="last-tag-raw">En attente...</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏷️ Association Tags — Camions — Gradins</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:18px;" id="tag-cards"></div>
+          <button class="btn-main" style="width:auto;padding:10px 24px;" onclick="addTagModal()">+ Ajouter une association</button>
+        </div>
+      </div>
+
+      <!-- ══ EXPORT ══ -->
+      <div class="page" id="page-export">
+        <div class="ph"><h1>Export Excel</h1><p>Exportez les données de suivi par date</p></div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">📅 Choisir une date</div>
+          <div class="export-wrap">
+            <input type="date" class="date-input" id="export-date">
+            <button class="btn-export" onclick="exportExcel()">📥 Exporter en Excel</button>
+            <button class="btn-export" style="background:var(--blue-mid);" onclick="exportAllExcel()">📦 Exporter tout</button>
+          </div>
+        </div>
+        <div class="card" id="export-preview">
+          <div class="card-title">👁️ Aperçu des données</div>
+          <div id="preview-content" style="font-size:14px;color:var(--gray-500);">Sélectionnez une date pour voir l'aperçu.</div>
+        </div>
+      </div>
+
+      <!-- ══ MAINTENANCE PRÉVENTIVE ══ -->
+      <div class="page" id="page-maintenance">
+        <div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div><h1>🔧 Plan de Maintenance Préventive</h1><p>Suivi des tâches de maintenance — cochez chaque tâche réalisée</p></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:8px 14px;box-shadow:var(--shadow-sm);">
+              <span style="font-size:13px;font-weight:700;color:var(--navy);">📅 Mois :</span>
+              <input type="month" id="maint-month-filter"
+                style="border:none;outline:none;font-size:13px;font-weight:600;font-family:var(--font);color:var(--gray-900);background:transparent;cursor:pointer;"
+                onchange="renderMaintPage()">
+              <button onclick="document.getElementById('maint-month-filter').value='';renderMaintPage();"
+                title="Voir toutes les tâches"
+                style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--gray-400);padding:0 2px;font-weight:700;" id="maint-month-clear">✕</button>
+            </div>
+            <button class="btn-main" onclick="openAddTaskModal()" style="width:auto;padding:10px 20px;white-space:nowrap;">+ Nouvelle tâche</button>
+          </div>
+        </div>
+        <div class="maint-kpi-grid">
+          <div class="maint-kpi red"><div class="maint-kpi-icon">🚨</div><div class="maint-kpi-val" id="mk-overdue">0</div><div class="maint-kpi-lbl">En retard</div></div>
+          <div class="maint-kpi orange"><div class="maint-kpi-icon">⏰</div><div class="maint-kpi-val" id="mk-soon">0</div><div class="maint-kpi-lbl">Cette semaine</div></div>
+          <div class="maint-kpi green"><div class="maint-kpi-icon">✅</div><div class="maint-kpi-val" id="mk-done">0</div><div class="maint-kpi-lbl">Réalisées ce mois</div></div>
+          <div class="maint-kpi blue"><div class="maint-kpi-icon">📋</div><div class="maint-kpi-val" id="mk-total">0</div><div class="maint-kpi-lbl">Total tâches</div></div>
+        </div>
+        
+        <!-- Suivi responsable -->
+        <div class="card resp-only" id="suivi-card" style="margin-bottom:22px;">
+          <div class="card-title">👁️ Suivi des réalisations — Vue Responsable</div>
+          <div id="suivi-container"><p style="color:var(--gray-400);font-size:13px;">Chargement...</p></div>
+        </div>
+        <div id="maint-tasks-container"></div>
+      </div>
+
+      <!-- ══ DÉFAILLANCES ══ -->
+      <div class="page" id="page-defaillances">
+        <div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div><h1>⚠️ Registre des Défaillances</h1><p>Historique des pannes et actions correctives</p></div>
+          <button class="btn-def-add chef-only" onclick="document.getElementById('modal-defaillance').classList.add('open')">⚠️ Nouvelle défaillance</button>
+        </div>
+        <div class="maint-kpi-grid">
+          <div class="maint-kpi red"><div class="maint-kpi-icon">🔴</div><div class="maint-kpi-val" id="dk-open">0</div><div class="maint-kpi-lbl">Ouvertes</div></div>
+          <div class="maint-kpi orange"><div class="maint-kpi-icon">🟠</div><div class="maint-kpi-val" id="dk-critique">0</div><div class="maint-kpi-lbl">Critiques</div></div>
+          <div class="maint-kpi green"><div class="maint-kpi-icon">✅</div><div class="maint-kpi-val" id="dk-resolved">0</div><div class="maint-kpi-lbl">Résolues</div></div>
+          <div class="maint-kpi blue"><div class="maint-kpi-icon">📊</div><div class="maint-kpi-val" id="dk-total">0</div><div class="maint-kpi-lbl">Total</div></div>
+        </div>
+        <div id="def-list-container"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PANNEAU ALERTES ═══ -->
+<div class="alert-panel" id="alert-panel">
+  <div class="alert-panel-header">
+    <h3>🔔 Alertes Actives</h3>
+    <button onclick="acknowledgeAll()" style="font-size:12px;font-weight:700;color:var(--gray-500);background:var(--gray-100);border:none;border-radius:8px;padding:5px 12px;cursor:pointer;">Tout acquitter</button>
+  </div>
+  <div id="alert-list"><div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px;">✅ Aucune alerte active</div></div>
+</div>
+
+<!-- ═══ PAGE MAINTENANCE PRÉVENTIVE ═══ -->
+
+<!-- ═══ MODAL CHECKLIST MAINTENANCE ═══ -->
+<div class="m-overlay" id="modal-maint-check">
+  <div class="m-box">
+    <div class="m-title">✅ Valider la maintenance</div>
+    <div id="maint-check-body"></div>
+    <div class="field" style="margin-top:16px;">
+      <label>Réalisée par</label>
+      <input type="text" id="mcheck-by" placeholder="Nom du technicien" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+    </div>
+    <div class="field">
+      <label>Observations (optionnel)</label>
+      <textarea id="mcheck-obs" rows="3" placeholder="Remarques, pièces changées..." style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;resize:vertical;"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn-main" onclick="confirmMaintCheck()" style="flex:1;">✅ Confirmer</button>
+      <button class="btn-ghost" onclick="document.getElementById('modal-maint-check').classList.remove('open')" style="flex:1;margin-top:0;">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL NOUVELLE DÉFAILLANCE ═══ -->
+<div class="m-overlay" id="modal-defaillance">
+  <div class="m-box">
+    <div class="m-title">⚠️ Enregistrer une Défaillance</div>
+    <div class="field">
+      <label>Équipement concerné</label>
+      <select id="def-equip" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+        <option value="">Sélectionner...</option>
+        <option value="Borne RFID #1 — Gradin 1">📡 Borne RFID #1 — Gradin 1</option>
+        <option value="Borne RFID #2 — Gradin 2">📡 Borne RFID #2 — Gradin 2</option>
+        <option value="Borne RFID #3 — Gradin 3">📡 Borne RFID #3 — Gradin 3</option>
+        <option value="Antenne RFID principale">📶 Antenne RFID principale</option>
+        <option value="Lecteur antenne">🔌 Lecteur antenne</option>
+        <option value="Camion CAM-01">🚛 Camion CAM-01</option>
+        <option value="Camion CAM-02">🚛 Camion CAM-02</option>
+        <option value="Camion CAM-03">🚛 Camion CAM-03</option>
+        <option value="Autre">⚙️ Autre équipement</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Description de la défaillance</label>
+      <textarea id="def-desc" rows="3" placeholder="Ex: Borne ne détecte plus les tags, signal faible..." style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;resize:vertical;"></textarea>
+    </div>
+    <div class="field">
+      <label>Gravité</label>
+      <select id="def-gravite" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+        <option value="critique">🔴 Critique — Arrêt de production</option>
+        <option value="majeure">🟠 Majeure — Fonctionnement dégradé</option>
+        <option value="mineure">🟡 Mineure — Impact limité</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Action corrective immédiate</label>
+      <input type="text" id="def-action" placeholder="Ex: Redémarrage borne, vérification câblage..." style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+    </div>
+    <div class="field">
+      <label>Signalé par</label>
+      <input type="text" id="def-by" placeholder="Nom de l'opérateur" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn-def-add" onclick="saveDefaillance()" style="flex:1;">⚠️ Enregistrer</button>
+      <button class="btn-ghost" onclick="document.getElementById('modal-defaillance').classList.remove('open')" style="flex:1;margin-top:0;">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ajout tag -->
+<div id="modal-overlay" style="position:fixed;inset:0;background:rgba(10,20,40,0.6);display:none;align-items:center;justify-content:center;z-index:500;backdrop-filter:blur(3px);">
+  <div style="background:var(--white);border-radius:var(--radius-lg);padding:36px;width:400px;max-width:95vw;box-shadow:var(--shadow-lg);">
+    <div style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:20px;">🏷️ Associer un tag RFID</div>
+    <div class="field">
+  <label>Tag ID</label>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <input type="text" id="m-tag" placeholder="Passez la carte devant le lecteur..." style="font-family:var(--mono);flex:1;" readonly>
+  </div>
+  <div id="scan-status" style="margin-top:8px;padding:10px 14px;background:rgba(37,99,235,0.08);border-radius:8px;font-size:13px;color:#2563eb;font-weight:600;text-align:center;">
+    📡 En attente — Passez votre carte devant le lecteur
+  </div>
+</div>
+    <div class="field">
+      <label>Camion</label>
+      <select id="m-cam" style="width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+        <option value="">Sélectionner un camion</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn-main" onclick="saveTag()" style="flex:1;">Enregistrer</button>
+      <button class="btn-ghost" onclick="closeModal()" style="flex:1;margin-top:0;">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="rfid-flash" id="rfid-flash"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ══════════════════════════════════════════
+// EMAILJS INIT
+// ══════════════════════════════════════════
+emailjs.init('60YAICRyT05RqtWS3');
+const EJ_SERVICE = 'service_140620';
+const EJ_TEMPLATE = 'template_w0o098g';
+
+// ══════════════════════════════════════════
+// STATE & PERSISTENCE (stockage persistant cross-session)
+// ══════════════════════════════════════════
+const _memCache = {};
+
+async function saveData(key, val) {
+  _memCache[key] = val;
+  try {
+    if(window.storage) await window.storage.set(key, JSON.stringify(val));
+    else localStorage.setItem(key, JSON.stringify(val));
+  } catch(e) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e2) {}
+  }
+}
+
+async function loadData(key, def) {
+  try {
+    if(window.storage) {
+      const r = await window.storage.get(key);
+      if(r && r.value) { const v = JSON.parse(r.value); _memCache[key]=v; return v; }
+    } else {
+      const v = localStorage.getItem(key);
+      if(v) { const p = JSON.parse(v); _memCache[key]=p; return p; }
+    }
+  } catch(e) {}
+  return def;
+}
+
+// Comptes officiels Holcim (toujours présents, prioritaires)
+const PREDEFINED_USERS = [
+  { name:'Responsable Holcim', email:'responsable@holcim.com', pass:'holcim2026', role:'responsable' },
+  { name:'Abdelali', email:'abdelali@holcim.com', pass:'holcim2026', role:'chef' }
+];
+
+// Chargement initial async
+async function initData() {
+  const stored = await loadData('rfid_users', []);
+  // Les comptes prédéfinis écrasent toujours les comptes stockés du même email
+  const storedFiltered = stored.filter(u => !PREDEFINED_USERS.find(p => p.email===u.email));
+  users = [...PREDEFINED_USERS, ...storedFiltered];
+  tagMappings = await loadData('rfid_tags', DEFAULT_TAGS);
+  allLogs     = await loadData('rfid_logs', []);
+  showAuth('pg-login');
+}
+
+// Cartes RFID pré-configurées
+const DEFAULT_TAGS = {
+  "Ààà__-çè&é": {camion:'CAM-01'},
+  "ààà_ç'(àèà": {camion:'CAM-02'},
+  "ààà__ç'&_'": {camion:'CAM-03'}
+};
+let users = [], tagMappings = {}, allLogs = [];
+let pendingUser = null, otpCode = '', currentUser = null;
+let rfidBuffer = '', rfidTimer = null;
+let chartGradin=null, chartCamion=null, chartTimeline=null, chartHours=null;
+
+const CAMIONS = ['CAM-01','CAM-02','CAM-03','CAM-04','CAM-05','CAM-06','CAM-07','CAM-08'];
+const CAM_COLORS = {'CAM-01':'#1a4fa8','CAM-02':'#16a34a','CAM-03':'#3b82f6','CAM-04':'#ea580c','CAM-05':'#0f1f3d','CAM-06':'#22c55e','CAM-07':'#2563eb','CAM-08':'#dc2626'};
+const GRADINS = {g1:{label:'Gradin 1',color:'#1a4fa8',borne:'Borne RFID #1'},g2:{label:'Gradin 2',color:'#16a34a',borne:'Borne RFID #2'},g3:{label:'Gradin 3',color:'#3b82f6',borne:'Borne RFID #3'}};
+
+// Today's data (computed from allLogs)
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function todayLogs() { return allLogs.filter(l => l.date === todayStr()); }
+function countsByGradin(logs) {
+  const c = {g1:0,g2:0,g3:0};
+  logs.forEach(l => { if(c[l.gradin]!==undefined) c[l.gradin]++; });
+  return c;
+}
+
+// ══════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════
+function showAuth(id) {
+  document.querySelectorAll('.auth-wrap').forEach(p => p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+
+function doLogin() {
+  const email = document.getElementById('li-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('li-pass').value;
+  const err   = document.getElementById('li-err');
+  const u = users.find(u => u.email === email && u.pass === pass);
+  if(!u) { err.style.display='block'; return; }
+  err.style.display='none';
+  loginSuccess(u);
+}
+
+function selectRole(role){
+  const respCard = document.getElementById('role-card-resp');
+  const chefCard = document.getElementById('role-card-chef');
+  document.getElementById('rg-role').value = role;
+  if(role === 'responsable'){
+    respCard.style.border = '2px solid var(--blue-mid)';
+    respCard.style.background = 'var(--blue-pale)';
+    respCard.querySelector('div:nth-child(2)').style.color = 'var(--blue-mid)';
+    chefCard.style.border = '2px solid var(--gray-200)';
+    chefCard.style.background = 'var(--gray-50)';
+    chefCard.querySelector('div:nth-child(2)').style.color = 'var(--gray-500)';
+  } else {
+    chefCard.style.border = '2px solid var(--green)';
+    chefCard.style.background = 'var(--green-pale)';
+    chefCard.querySelector('div:nth-child(2)').style.color = 'var(--green)';
+    respCard.style.border = '2px solid var(--gray-200)';
+    respCard.style.background = 'var(--gray-50)';
+    respCard.querySelector('div:nth-child(2)').style.color = 'var(--gray-500)';
+  }
+}
+
+function doRegister() {
+  const name  = document.getElementById('rg-name').value.trim();
+  const email = document.getElementById('rg-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('rg-pass').value;
+  const pass2 = document.getElementById('rg-pass2').value;
+  const err   = document.getElementById('rg-err');
+  const btn   = document.getElementById('rg-btn');
+
+  if(!name||!email||!pass||!pass2){showErr(err,'Veuillez remplir tous les champs.');return;}
+  if(!email.includes('@')){showErr(err,'Adresse e-mail invalide.');return;}
+  if(pass.length<6){showErr(err,'Mot de passe trop court (min 6 caractères).');return;}
+  if(pass!==pass2){showErr(err,'Les mots de passe ne correspondent pas.');return;}
+  if(users.find(u=>u.email===email)){showErr(err,'Un compte existe déjà avec cet e-mail.');return;}
+
+  err.style.display='none';
+  btn.disabled=true; btn.textContent='Envoi en cours...';
+
+  otpCode = String(Math.floor(100000+Math.random()*900000));
+  const role = document.getElementById('rg-role')?.value || 'responsable';
+  pendingUser = {name,email,pass,role};
+
+  emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
+    email: email,
+    to_name: name,
+    passcode: otpCode
+  }).then(function() {
+    document.getElementById('verify-mail').textContent = email;
+    document.querySelectorAll('#otp-inputs input').forEach(i=>i.value='');
+    document.getElementById('vy-err').style.display='none';
+    document.getElementById('vy-ok').style.display='none';
+    showAuth('pg-verify');
+    setTimeout(()=>document.querySelector('#otp-inputs input').focus(),200);
+    btn.disabled=false; btn.textContent='Envoyer le code de vérification';
+  }, function(e) {
+    console.error('EmailJS error:', JSON.stringify(e));
+    showErr(err,'Erreur envoi email: ' + JSON.stringify(e));
+    btn.disabled=false; btn.textContent='Envoyer le code de vérification';
+  });
+}
+
+function showErr(el,msg){el.textContent=msg;el.style.display='block';}
+
+function otpInput(el,idx){
+  el.value=el.value.replace(/\D/g,'').slice(-1);
+  if(el.value&&idx<5) document.querySelectorAll('#otp-inputs input')[idx+1].focus();
+}
+function otpKey(e,idx){
+  if(e.key==='Backspace'){
+    const ins=document.querySelectorAll('#otp-inputs input');
+    if(!ins[idx].value&&idx>0) ins[idx-1].focus();
+  }
+}
+
+function doVerify(){
+  const ins=document.querySelectorAll('#otp-inputs input');
+  const entered=Array.from(ins).map(i=>i.value).join('');
+  const err=document.getElementById('vy-err');
+  const ok=document.getElementById('vy-ok');
+  if(entered.length<6){err.style.display='block';err.textContent='Saisissez les 6 chiffres.';ok.style.display='none';return;}
+  if(entered!==otpCode){err.style.display='block';err.textContent='Code incorrect.';ok.style.display='none';return;}
+  err.style.display='none'; ok.style.display='block';
+  users.push({...pendingUser, role: pendingUser.role || 'responsable'});
+  saveData('rfid_users',users);
+  setTimeout(()=>loginSuccess(pendingUser),1500);
+}
+
+function loginSuccess(user){
+  currentUser=user;
+  const role = user.role || 'responsable';
+  document.querySelectorAll('.auth-wrap').forEach(p=>p.classList.remove('show'));
+  const app = document.getElementById('app');
+  app.style.display='flex';
+  // Apply role class to app
+  app.classList.remove('role-responsable','role-chef');
+  app.classList.add('role-'+role);
+  // Role pill
+  const pill = document.getElementById('role-pill');
+  if(pill){
+    pill.className='role-pill '+role;
+    pill.textContent = role==='responsable' ? '📊 Responsable' : '🔧 Chef carrière';
+  }
+  const initials=user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('user-av').textContent=initials;
+  document.getElementById('user-nm').textContent=user.name.split(' ')[0];
+  // Chef de carrière → go directly to maintenance page
+  if(role==='chef'){
+    document.getElementById('dash-date') && (document.getElementById('dash-date').textContent='');
+    goPage('maintenance');
+  } else {
+    document.getElementById('dash-date').textContent='Journée du '+new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    goPage('dashboard');
+  }
+  if(document.getElementById('export-date')) document.getElementById('export-date').value=todayStr();
+  initApp();
+}
+
+function doLogout(){
+  const app=document.getElementById('app');
+  app.style.display='none';
+  app.classList.remove('role-responsable','role-chef');
+  document.getElementById('li-email').value='';
+  document.getElementById('li-pass').value='';
+  document.getElementById('li-err').style.display='none';
+  currentUser=null;
+  showAuth('pg-login');
+}
+
+// ══════════════════════════════════════════
+// APP INIT
+// ══════════════════════════════════════════
+function initApp(){
+  updateDashboard();
+  renderCamions();
+  renderJournal();
+  renderTagCards();
+  updateCharts();
+  populateCamionSelect();
+  startClock();
+}
+
+// ══════════════════════════════════════════
+// RFID READER (USB keyboard emulation)
+// ══════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  // Only capture if no input is focused (except modal tag input)
+  const active = document.activeElement;
+  const isModalTag = active && active.id === 'm-tag';
+
+  if(isModalTag || modalCapturing) {
+    if(e.key === 'Enter') {
+      clearTimeout(rfidTimer);
+      const tagId = rfidBuffer.trim();
+      rfidBuffer = '';
+      if(tagId.length >= 2) {
+        document.getElementById('m-tag').value = tagId;
+        document.getElementById('last-tag-raw').textContent = tagId;
+        document.getElementById('scan-status').style.background = 'rgba(22,163,74,0.1)';
+        document.getElementById('scan-status').style.color = '#16a34a';
+        document.getElementById('scan-status').textContent = '✅ Tag capturé : ' + tagId;
+      }
+      return;
+    }
+    if(e.key.length === 1) rfidBuffer += e.key;
+    clearTimeout(rfidTimer);
+    rfidTimer = setTimeout(() => {
+      const tagId = rfidBuffer.trim();
+      rfidBuffer = '';
+      if(tagId.length >= 2) {
+        document.getElementById('m-tag').value = tagId;
+        document.getElementById('last-tag-raw').textContent = tagId;
+        document.getElementById('scan-status').style.background = 'rgba(22,163,74,0.1)';
+        document.getElementById('scan-status').style.color = '#16a34a';
+        document.getElementById('scan-status').textContent = '✅ Tag capturé : ' + tagId;
+      }
+    }, 200);
+    return;
+  }
+
+  const isInput = active && (active.tagName==='INPUT'||active.tagName==='SELECT'||active.tagName==='TEXTAREA');
+  if(isInput) return;
+
+  if(e.key === 'Enter') {
+    clearTimeout(rfidTimer);
+    const tagId = rfidBuffer.trim();
+    rfidBuffer = '';
+    if(tagId.length >= 3) processTag(tagId);
+    return;
+  }
+  if(e.key.length === 1) rfidBuffer += e.key;
+  clearTimeout(rfidTimer);
+  rfidTimer = setTimeout(() => {
+    const tagId = rfidBuffer.trim();
+    rfidBuffer = '';
+    if(tagId.length >= 3) processTag(tagId);
+  }, 200);
+});
+
+function processTag(tagId) {
+  document.getElementById('last-tag-raw').textContent = tagId;
+
+  // Check mapping
+  const mapping = tagMappings[tagId];
+  if(!mapping) {
+    showToast('⚠️ Tag non reconnu : '+tagId+' — Configurez-le dans Config RFID');
+    flashRFID(false);
+    return;
+  }
+
+  // Gradin détecté via la borne active sélectionnée
+  const activeGradin = document.getElementById('borne-select')?.value || 'g1';
+
+  // Register detection
+  const now = new Date();
+  const log = {
+    id: Date.now(),
+    date: now.toISOString().slice(0,10),
+    time: now.toTimeString().slice(0,8),
+    camion: mapping.camion,
+    gradin: activeGradin,
+    tagId: tagId
+  };
+  allLogs.unshift(log);
+  if(allLogs.length > 5000) allLogs = allLogs.slice(0,5000);
+  saveData('rfid_logs', allLogs);
+
+  // Update UI
+  updateDashboard();
+  renderCamions();
+  renderJournal();
+  updateCharts();
+  flashRFID(true);
+
+  const g = GRADINS[mapping.gradin];
+  showToast('✅ '+mapping.camion+' — '+g.label);
+
+  // Update status
+  setRFIDStatus(true);
+  setTimeout(()=>setRFIDStatus(false),3000);
+}
+
+function setRFIDStatus(active){
+  const el=document.getElementById('rfid-status');
+  const txt=document.getElementById('rfid-status-txt');
+  el.className='rfid-status '+(active?'active':'waiting');
+  txt.textContent=active?'Tag détecté !':'En attente RFID';
+}
+
+function flashRFID(ok){
+  const fl=document.getElementById('rfid-flash');
+  fl.style.background=ok?'rgba(34,197,94,0.15)':'rgba(220,38,38,0.15)';
+  fl.classList.add('show');
+  setTimeout(()=>fl.classList.remove('show'),400);
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+function updateDashboard(){
+  const logs=todayLogs();
+  const counts=countsByGradin(logs);
+  const total=logs.length;
+  const activeCams=new Set(logs.map(l=>l.camion)).size;
+
+  document.getElementById('kpi-total').textContent=total;
+  document.getElementById('kpi-active').textContent=activeCams;
+  ['1','2','3'].forEach(n=>{
+    document.getElementById('gc'+n).textContent=counts['g'+n]||0;
+  });
+
+  const max=Math.max(counts.g1,counts.g2,counts.g3,1);
+  ['1','2','3'].forEach(n=>{
+    const v=counts['g'+n]||0;
+    document.getElementById('pb'+n).style.width=(v/max*100)+'%';
+    document.getElementById('pn'+n).textContent=v;
+  });
+
+  if(logs.length>0){
+    const last=logs[0];
+    const g=GRADINS[last.gradin];
+    document.getElementById('last-det').style.display='flex';
+    document.getElementById('ld-main').textContent=last.camion+' — '+g.label;
+    document.getElementById('ld-sub').textContent=g.borne+' · Sortie chargée';
+    document.getElementById('ld-time').textContent=last.time;
+  }
+
+  // Pulse animation
+  if(logs.length>0){
+    const last=logs[0];
+    const gNum=last.gradin.replace('g','');
+    const gi=document.getElementById('gi-'+gNum);
+    if(gi){gi.classList.remove('pulse');void gi.offsetWidth;gi.classList.add('pulse');}
+  }
+}
+
+// ══════════════════════════════════════════
+// CAMIONS TABLE
+// ══════════════════════════════════════════
+function renderCamions(){
+  const logs=todayLogs();
+  const stats={};
+  CAMIONS.forEach(c=>stats[c]={total:0,lastG:'—',lastT:'—',tagId:'—'});
+  logs.forEach(l=>{
+    if(!stats[l.camion]) return;
+    stats[l.camion].total++;
+    if(stats[l.camion].lastT==='—'||l.time>stats[l.camion].lastT){
+      stats[l.camion].lastG=GRADINS[l.gradin]?.label||l.gradin;
+      stats[l.camion].lastT=l.time;
+      stats[l.camion].tagId=l.tagId;
+    }
+  });
+
+  // Find tag for each camion
+  Object.entries(tagMappings).forEach(([tid,m])=>{
+    if(stats[m.camion]) stats[m.camion].tagId=tid;
+  });
+
+  const sorted=[...CAMIONS].sort((a,b)=>stats[b].total-stats[a].total);
+  document.getElementById('camions-tbody').innerHTML=sorted.map(cam=>{
+    const s=stats[cam];
+    const col=CAM_COLORS[cam]||'#888';
+    return `<tr>
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${col};margin-right:8px;vertical-align:middle"></span><strong>${cam}</strong></td>
+      <td><span style="font-family:var(--mono);font-size:12px;color:var(--gray-500);">${s.tagId}</span></td>
+      <td><strong style="font-family:var(--mono);">${s.total}</strong></td>
+      <td>${s.lastG}</td>
+      <td style="font-family:var(--mono);color:var(--gray-500);">${s.lastT}</td>
+      <td>${s.total>0?`<span class="badge" style="background:rgba(22,163,74,0.12);color:#16a34a;">Actif</span>`:`<span class="badge" style="background:var(--gray-100);color:var(--gray-400);">Inactif</span>`}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// JOURNAL
+// ══════════════════════════════════════════
+function renderJournal(){
+  const logs=allLogs.slice(0,100);
+  document.getElementById('log-count').textContent=allLogs.length+' détection'+(allLogs.length>1?'s':'')+' enregistrée'+(allLogs.length>1?'s':'');
+  if(logs.length===0){
+    document.getElementById('log-tbody').innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:32px;">Aucune donnée — en attente de détection RFID</td></tr>';
+    return;
+  }
+  document.getElementById('log-tbody').innerHTML=logs.map((l,i)=>{
+    const g=GRADINS[l.gradin]||{label:l.gradin,color:'#888'};
+    const col=CAM_COLORS[l.camion]||'#888';
+    return `<tr>
+      <td style="font-family:var(--mono);color:var(--gray-400);">${String(i+1).padStart(4,'0')}</td>
+      <td style="font-size:12px;color:var(--gray-500);">${l.date}</td>
+      <td style="font-family:var(--mono);font-weight:600;">${l.time}</td>
+      <td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:7px;vertical-align:middle"></span>${l.camion}</td>
+      <td><span class="badge" style="background:${g.color}22;color:${g.color};">${g.label}</span></td>
+      <td style="font-family:var(--mono);font-size:12px;color:var(--gray-400);">${l.tagId}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// ANALYTICS FILTER
+// ══════════════════════════════════════════
+function getFilteredAnalyticsLogs(){
+  const filter = document.getElementById('analytics-filter')?.value || 'today';
+  const now = new Date();
+  if(filter === 'today') return todayLogs();
+  if(filter === 'week'){
+    const day = now.getDay();
+    const monday = new Date(now); monday.setDate(now.getDate() - (day===0?6:day-1));
+    const mondayStr = monday.toISOString().slice(0,10);
+    return allLogs.filter(l => l.date >= mondayStr);
+  }
+  if(filter === 'month'){
+    const prefix = now.toISOString().slice(0,7);
+    return allLogs.filter(l => l.date.startsWith(prefix));
+  }
+  if(filter === 'custom'){
+    const pick = document.getElementById('analytics-month-pick')?.value;
+    if(pick) return allLogs.filter(l => l.date.startsWith(pick));
+    return todayLogs();
+  }
+  return todayLogs();
+}
+
+function applyAnalyticsFilter(){
+  const filter = document.getElementById('analytics-filter').value;
+  const pick = document.getElementById('analytics-month-pick');
+  pick.style.display = filter === 'custom' ? 'block' : 'none';
+  // Update label
+  const label = document.getElementById('analytics-filter-label');
+  const now = new Date();
+  const months = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  if(filter === 'today') label.textContent = now.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
+  else if(filter === 'week') label.textContent = 'Semaine en cours';
+  else if(filter === 'month') label.textContent = months[now.getMonth()]+' '+now.getFullYear();
+  else if(filter === 'custom' && pick.value){
+    const [y,m] = pick.value.split('-');
+    label.textContent = months[parseInt(m)-1]+' '+y;
+  } else label.textContent = '';
+  updateCharts();
+}
+
+// ══════════════════════════════════════════
+// ANALYTICS CHARTS
+// ══════════════════════════════════════════
+function updateCharts(){
+  const logs=getFilteredAnalyticsLogs();
+  const counts=countsByGradin(logs);
+
+  // Chart Gradin
+  if(chartGradin) chartGradin.destroy();
+  const ctx1=document.getElementById('chart-gradin');
+  if(ctx1) chartGradin=new Chart(ctx1,{
+    type:'doughnut',
+    data:{labels:['Gradin 1','Gradin 2','Gradin 3'],
+      datasets:[{data:[counts.g1,counts.g2,counts.g3],backgroundColor:['#1a4fa8','#16a34a','#3b82f6'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:14}}}}
+  });
+
+  // Chart Camion
+  const camStats={};
+  CAMIONS.forEach(c=>camStats[c]=0);
+  logs.forEach(l=>{if(camStats[l.camion]!==undefined)camStats[l.camion]++;});
+  if(chartCamion) chartCamion.destroy();
+  const ctx2=document.getElementById('chart-camion');
+  if(ctx2) chartCamion=new Chart(ctx2,{
+    type:'bar',
+    data:{labels:CAMIONS,datasets:[{data:CAMIONS.map(c=>camStats[c]),backgroundColor:CAMIONS.map(c=>CAM_COLORS[c]),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true,ticks:{stepSize:1}}}}
+  });
+
+  // Timeline (last 10 detections)
+  const recent=logs.slice(0,20).reverse();
+  if(chartTimeline) chartTimeline.destroy();
+  const ctx3=document.getElementById('chart-timeline');
+  if(ctx3) chartTimeline=new Chart(ctx3,{
+    type:'line',
+    data:{labels:recent.map(l=>l.time.slice(0,5)),datasets:[
+      {label:'G1',data:recent.map((_,i)=>recent.slice(0,i+1).filter(l=>l.gradin==='g1').length),borderColor:'#1a4fa8',fill:false,tension:.3,pointRadius:3},
+      {label:'G2',data:recent.map((_,i)=>recent.slice(0,i+1).filter(l=>l.gradin==='g2').length),borderColor:'#16a34a',fill:false,tension:.3,pointRadius:3},
+      {label:'G3',data:recent.map((_,i)=>recent.slice(0,i+1).filter(l=>l.gradin==='g3').length),borderColor:'#3b82f6',fill:false,tension:.3,pointRadius:3}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11}}}},scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true}}}
+  });
+
+  // Hours chart
+  const hours={};
+  for(let h=6;h<=18;h++) hours[h]=0;
+  logs.forEach(l=>{const h=parseInt(l.time.slice(0,2));if(hours[h]!==undefined)hours[h]++;});
+  if(chartHours) chartHours.destroy();
+  const ctx4=document.getElementById('chart-hours');
+  if(ctx4) chartHours=new Chart(ctx4,{
+    type:'bar',
+    data:{labels:Object.keys(hours).map(h=>h+'h'),datasets:[{data:Object.values(hours),backgroundColor:'#3b82f6',borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true,ticks:{stepSize:1}}}}
+  });
+
+  // Summary
+  document.getElementById('summary-tbody').innerHTML=`
+    <tr><td>Total voyages</td><td><strong style="font-family:var(--mono);">${logs.length}</strong></td></tr>
+    <tr><td>Camions actifs</td><td><strong style="font-family:var(--mono);">${new Set(logs.map(l=>l.camion)).size}</strong></td></tr>
+    <tr><td>Gradin dominant</td><td><strong>${counts.g1>=counts.g2&&counts.g1>=counts.g3?'Gradin 1':counts.g2>=counts.g3?'Gradin 2':'Gradin 3'}</strong></td></tr>
+    <tr><td>Première détection</td><td style="font-family:var(--mono);">${logs.length>0?logs[logs.length-1].time:'—'}</td></tr>
+    <tr><td>Dernière détection</td><td style="font-family:var(--mono);">${logs.length>0?logs[0].time:'—'}</td></tr>
+  `;
+}
+
+// ══════════════════════════════════════════
+// RFID CONFIG
+// ══════════════════════════════════════════
+function renderTagCards(){
+  const entries=Object.entries(tagMappings);
+  if(entries.length===0){
+    document.getElementById('tag-cards').innerHTML='<div style="color:var(--gray-400);font-size:14px;grid-column:1/-1;">Aucun tag configuré. Cliquez sur "+ Ajouter" pour commencer.</div>';
+    return;
+  }
+  document.getElementById('tag-cards').innerHTML=entries.map(([tid,m])=>{
+    const col=CAM_COLORS[m.camion]||'#888';
+    return `<div style="background:var(--green-pale);border:1.5px solid rgba(22,163,74,0.2);border-radius:var(--radius);padding:14px;position:relative;">
+      <div style="font-family:var(--mono);font-size:14px;font-weight:700;color:var(--navy);">${tid}</div>
+      <div style="font-size:13px;color:var(--gray-500);margin-top:6px;display:flex;align-items:center;gap:6px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${col};"></span>🚛 ${m.camion}</div>
+      <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Gradin détecté automatiquement par la borne</div>
+      <button onclick="deleteTag('${tid}')" style="position:absolute;top:10px;right:10px;background:none;border:none;cursor:pointer;font-size:16px;color:var(--gray-400);">🗑️</button>
+    </div>`;
+  }).join('');
+}
+
+function populateCamionSelect(){
+  const sel=document.getElementById('m-cam');
+  sel.innerHTML='<option value="">Sélectionner un camion</option>'+CAMIONS.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+
+let modalCapturing=false;
+function addTagModal(){
+  document.getElementById('m-tag').value='';
+  document.getElementById('m-cam').value='';
+  document.getElementById('modal-overlay').style.display='flex';
+  modalCapturing=true;
+  rfidBuffer='';
+  setTimeout(()=>document.getElementById('m-tag').focus(),100);
+}
+
+function closeModal(){
+  document.getElementById('modal-overlay').style.display='none';
+  modalCapturing=false;
+  rfidBuffer='';
+}
+
+function saveTag(){
+  const tid=document.getElementById('m-tag').value.trim();
+  const cam=document.getElementById('m-cam').value;
+  if(!tid||!cam){showToast('⚠️ Passez la carte et sélectionnez un camion');return;}
+  tagMappings[tid]={camion:cam};
+  saveData('rfid_tags',tagMappings);
+  closeModal();
+  renderTagCards();
+  showToast('✅ Tag '+tid+' associé à '+cam);
+}
+
+function deleteTag(tid){
+  delete tagMappings[tid];
+  saveData('rfid_tags',tagMappings);
+  renderTagCards();
+  showToast('🗑️ Tag supprimé');
+}
+
+// ══════════════════════════════════════════
+// PARAMÈTRES — Réinitialisation
+// ══════════════════════════════════════════
+function resetAllData(){
+  if(!confirm('⚠️ Confirmer la suppression de TOUS les passages ?\nLes associations de tags sont conservées.')) return;
+  allLogs = [];
+  saveData('rfid_logs', allLogs);
+  updateDashboard();
+  renderCamions();
+  renderJournal();
+  updateCharts();
+  showToast('✅ Tous les passages ont été supprimés');
+}
+
+function resetTags(){
+  if(!confirm('⚠️ Confirmer la suppression de TOUS les tags RFID configurés ?')) return;
+  tagMappings = {};
+  saveData('rfid_tags', tagMappings);
+  renderTagCards();
+  showToast('✅ Tous les tags ont été supprimés');
+}
+
+// ══════════════════════════════════════════
+// EXPORT EXCEL
+// ══════════════════════════════════════════
+document.getElementById('export-date').addEventListener('change',function(){
+  showPreview(this.value);
+});
+
+function showPreview(date){
+  const logs=allLogs.filter(l=>l.date===date);
+  if(logs.length===0){
+    document.getElementById('preview-content').innerHTML='<p style="color:var(--gray-400);">Aucune donnée pour cette date.</p>';
+    return;
+  }
+  const counts=countsByGradin(logs);
+  document.getElementById('preview-content').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+      <div style="background:var(--blue-pale);border-radius:var(--radius);padding:14px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:var(--navy);font-family:var(--mono);">${logs.length}</div>
+        <div style="font-size:12px;color:var(--gray-500);">Total voyages</div>
+      </div>
+      <div style="background:var(--green-pale);border-radius:var(--radius);padding:14px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:var(--navy);font-family:var(--mono);">${new Set(logs.map(l=>l.camion)).size}</div>
+        <div style="font-size:12px;color:var(--gray-500);">Camions actifs</div>
+      </div>
+      <div style="background:var(--orange-pale);border-radius:var(--radius);padding:14px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:var(--navy);font-family:var(--mono);">${Object.values(counts).filter(v=>v>0).length}</div>
+        <div style="font-size:12px;color:var(--gray-500);">Gradins utilisés</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--gray-500);">Données prêtes pour l'export. Cliquez sur "Exporter en Excel" pour télécharger le fichier.</p>
+  `;
+}
+
+function exportExcel(){
+  const date=document.getElementById('export-date').value;
+  if(!date){showToast('⚠️ Sélectionnez une date');return;}
+  const logs=allLogs.filter(l=>l.date===date);
+  if(logs.length===0){showToast('⚠️ Aucune donnée pour cette date');return;}
+  generateExcel(logs, date);
+}
+
+function exportAllExcel(){
+  if(allLogs.length===0){showToast('⚠️ Aucune donnée disponible');return;}
+  generateExcel(allLogs,'Toutes_dates');
+}
+
+function styleSheet(ws, nRows, nCols) {
+  const headerStyle = {
+    font: {bold: true, color: {rgb: "FFFFFF"}, sz: 12},
+    fill: {fgColor: {rgb: "1A3A6B"}},
+    alignment: {horizontal: "center", vertical: "center"},
+    border: {
+      top: {style: "thin", color: {rgb: "CCCCCC"}},
+      bottom: {style: "thin", color: {rgb: "CCCCCC"}},
+      left: {style: "thin", color: {rgb: "CCCCCC"}},
+      right: {style: "thin", color: {rgb: "CCCCCC"}}
+    }
+  };
+  const evenStyle = {
+    fill: {fgColor: {rgb: "EEF3FB"}},
+    border: {
+      top: {style: "thin", color: {rgb: "CCCCCC"}},
+      bottom: {style: "thin", color: {rgb: "CCCCCC"}},
+      left: {style: "thin", color: {rgb: "CCCCCC"}},
+      right: {style: "thin", color: {rgb: "CCCCCC"}}
+    }
+  };
+  const totalStyle = {
+    font: {bold: true, color: {rgb: "FFFFFF"}, sz: 12},
+    fill: {fgColor: {rgb: "16A34A"}},
+    alignment: {horizontal: "center"},
+    border: {
+      top: {style: "thin", color: {rgb: "CCCCCC"}},
+      bottom: {style: "thin", color: {rgb: "CCCCCC"}},
+      left: {style: "thin", color: {rgb: "CCCCCC"}},
+      right: {style: "thin", color: {rgb: "CCCCCC"}}
+    }
+  };
+  const cols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for(let r = 0; r < nRows; r++) {
+    for(let c = 0; c < nCols; c++) {
+      const cell = cols[c] + (r + 1);
+      if(!ws[cell]) ws[cell] = {v: '', t: 's'};
+      if(r === 0) ws[cell].s = headerStyle;
+      else if(r === nRows - 1 && nCols >= 2) ws[cell].s = totalStyle;
+      else if(r % 2 === 0) ws[cell].s = evenStyle;
+    }
+  }
+  ws['!rows'] = [{hpt: 22}];
+}
+
+function generateExcel(logs, filename){
+  const wb = XLSX.utils.book_new();
+  const total = logs.length;
+  const exportDate = new Date().toLocaleDateString('fr-FR');
+
+  // ═══ SHEET 1 : Journal détaillé ═══
+  const journalData = [
+    ['CARRIÈRE RFID — HOLCIM', '', '', '', '', ''],
+    ['Rapport généré le : ' + exportDate, '', '', '', '', ''],
+    ['', '', '', '', '', ''],
+    ['N°', 'Date', 'Heure', 'Camion', 'Gradin', 'Tag ID']
+  ];
+  logs.forEach((l, i) => {
+    const g = GRADINS[l.gradin] || {label: l.gradin};
+    journalData.push([i + 1, l.date, l.time, l.camion, g.label, l.tagId]);
+  });
+  journalData.push(['', '', '', '', '', '']);
+  journalData.push(['TOTAL PASSAGES', total, '', '', '', '']);
+
+  const ws1 = XLSX.utils.aoa_to_sheet(journalData);
+  ws1['!cols'] = [{wch:6},{wch:14},{wch:10},{wch:12},{wch:14},{wch:18}];
+  ws1['!merges'] = [{s:{r:0,c:0}, e:{r:0,c:5}}, {s:{r:1,c:0}, e:{r:1,c:5}}];
+  // Style header row (row index 3)
+  const cols = "ABCDEF";
+  // Title style
+  const titleStyle = {font:{bold:true,sz:14,color:{rgb:"1A3A6B"}}, alignment:{horizontal:"center"}};
+  const subStyle = {font:{italic:true,sz:11,color:{rgb:"5A6A7E"}}, alignment:{horizontal:"center"}};
+  const hStyle = {font:{bold:true,color:{rgb:"FFFFFF"},sz:11}, fill:{fgColor:{rgb:"1A3A6B"}}, alignment:{horizontal:"center"}, border:{bottom:{style:"medium",color:{rgb:"0F2347"}}}};
+  const evenS = {fill:{fgColor:{rgb:"EEF3FB"}}};
+  const totalS = {font:{bold:true,color:{rgb:"FFFFFF"},sz:11}, fill:{fgColor:{rgb:"16A34A"}}, alignment:{horizontal:"center"}};
+
+  for(let c=0;c<6;c++){
+    const t='A0B0C0D0E0F0'.split('').filter((_,i)=>i%2===0);
+    if(ws1[cols[c]+'1']) ws1[cols[c]+'1'].s = titleStyle;
+    if(ws1[cols[c]+'2']) ws1[cols[c]+'2'].s = subStyle;
+    if(ws1[cols[c]+'4']) ws1[cols[c]+'4'].s = hStyle;
+  }
+  for(let r=5;r<=logs.length+4;r++){
+    for(let c=0;c<6;c++){
+      const cell=cols[c]+r;
+      if(ws1[cell] && r%2===0) ws1[cell].s = evenS;
+    }
+  }
+  const lastRow = logs.length + 6;
+  for(let c=0;c<6;c++){
+    const cell=cols[c]+lastRow;
+    if(ws1[cell]) ws1[cell].s = totalS;
+  }
+  ws1['!rows'] = [{hpt:28},{hpt:20},{hpt:8},{hpt:22}];
+  XLSX.utils.book_append_sheet(wb, ws1, 'Journal RFID');
+
+  // ═══ SHEET 2 : Récap Gradins ═══
+  const counts={}, camCounts={}, dateCounts={};
+  logs.forEach(l=>{
+    const g=GRADINS[l.gradin]?.label||l.gradin;
+    counts[g]=(counts[g]||0)+1;
+    camCounts[l.camion]=(camCounts[l.camion]||0)+1;
+    dateCounts[l.date]=(dateCounts[l.date]||0)+1;
+  });
+
+  const recapData=[
+    ['RÉCAPITULATIF PAR GRADIN','',''],
+    ['Rapport : '+exportDate,'',''],
+    ['','',''],
+    ['Gradin','Nombre de voyages','Pourcentage']
+  ];
+  Object.entries(counts).forEach(([g,c])=>{
+    recapData.push([g, c, ((c/total)*100).toFixed(1)+'%']);
+  });
+  recapData.push(['','','']);
+  recapData.push(['TOTAL', total, '100%']);
+  const ws2=XLSX.utils.aoa_to_sheet(recapData);
+  ws2['!cols']=[{wch:18},{wch:22},{wch:14}];
+  ws2['!merges']=[{s:{r:0,c:0},e:{r:0,c:2}},{s:{r:1,c:0},e:{r:1,c:2}}];
+  const cols3="ABC";
+  for(let c=0;c<3;c++){
+    if(ws2[cols3[c]+'1']) ws2[cols3[c]+'1'].s={font:{bold:true,sz:13,color:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+    if(ws2[cols3[c]+'2']) ws2[cols3[c]+'2'].s={font:{italic:true,sz:11,color:{rgb:"5A6A7E"}},alignment:{horizontal:"center"}};
+    if(ws2[cols3[c]+'4']) ws2[cols3[c]+'4'].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+  }
+  const lastR2=recapData.length;
+  for(let c=0;c<3;c++){
+    const cell=cols3[c]+lastR2;
+    if(ws2[cell]) ws2[cell].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"16A34A"}},alignment:{horizontal:"center"}};
+  }
+  ws2['!rows']=[{hpt:28},{hpt:20},{hpt:8},{hpt:22}];
+  XLSX.utils.book_append_sheet(wb,ws2,'Récap Gradins');
+
+  // ═══ SHEET 3 : Récap Camions ═══
+  const camData=[
+    ['RÉCAPITULATIF PAR CAMION',''],
+    ['Rapport : '+exportDate,''],
+    ['',''],
+    ['Camion','Nombre de voyages']
+  ];
+  Object.entries(camCounts).sort((a,b)=>b[1]-a[1]).forEach(([c,n])=>camData.push([c,n]));
+  camData.push(['','']);
+  camData.push(['TOTAL',total]);
+  const ws3=XLSX.utils.aoa_to_sheet(camData);
+  ws3['!cols']=[{wch:14},{wch:22}];
+  ws3['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];
+  const cols2="AB";
+  for(let c=0;c<2;c++){
+    if(ws3[cols2[c]+'1']) ws3[cols2[c]+'1'].s={font:{bold:true,sz:13,color:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+    if(ws3[cols2[c]+'2']) ws3[cols2[c]+'2'].s={font:{italic:true,sz:11,color:{rgb:"5A6A7E"}},alignment:{horizontal:"center"}};
+    if(ws3[cols2[c]+'4']) ws3[cols2[c]+'4'].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+  }
+  const lastR3=camData.length;
+  for(let c=0;c<2;c++){
+    const cell=cols2[c]+lastR3;
+    if(ws3[cell]) ws3[cell].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"16A34A"}},alignment:{horizontal:"center"}};
+  }
+  ws3['!rows']=[{hpt:28},{hpt:20},{hpt:8},{hpt:22}];
+  XLSX.utils.book_append_sheet(wb,ws3,'Récap Camions');
+
+  // ═══ SHEET 4 : Par date ═══
+  if(Object.keys(dateCounts).length>1){
+    const dateData=[
+      ['RÉCAPITULATIF PAR DATE',''],
+      ['Rapport : '+exportDate,''],
+      ['',''],
+      ['Date','Nombre de voyages']
+    ];
+    Object.entries(dateCounts).sort().forEach(([d,n])=>dateData.push([d,n]));
+    dateData.push(['','']);
+    dateData.push(['TOTAL',total]);
+    const ws4=XLSX.utils.aoa_to_sheet(dateData);
+    ws4['!cols']=[{wch:16},{wch:22}];
+    ws4['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];
+    for(let c=0;c<2;c++){
+      if(ws4[cols2[c]+'1']) ws4[cols2[c]+'1'].s={font:{bold:true,sz:13,color:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+      if(ws4[cols2[c]+'2']) ws4[cols2[c]+'2'].s={font:{italic:true,sz:11,color:{rgb:"5A6A7E"}},alignment:{horizontal:"center"}};
+      if(ws4[cols2[c]+'4']) ws4[cols2[c]+'4'].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"1A3A6B"}},alignment:{horizontal:"center"}};
+    }
+    const lastR4=dateData.length;
+    for(let c=0;c<2;c++){
+      const cell=cols2[c]+lastR4;
+      if(ws4[cell]) ws4[cell].s={font:{bold:true,color:{rgb:"FFFFFF"},sz:11},fill:{fgColor:{rgb:"16A34A"}},alignment:{horizontal:"center"}};
+    }
+    ws4['!rows']=[{hpt:28},{hpt:20},{hpt:8},{hpt:22}];
+    XLSX.utils.book_append_sheet(wb,ws4,'Par Date');
+  }
+
+  XLSX.writeFile(wb,`CarriereRFID_HOLCIM_${filename}.xlsx`);
+  showToast('📥 Export Excel téléchargé !');
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goPage(name){
+  document.querySelectorAll('.main .page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const pageEl = document.getElementById('page-'+name);
+  if(pageEl) pageEl.classList.add('active');
+  const nbEl = document.getElementById('nb-'+name);
+  if(nbEl) nbEl.classList.add('active');
+  if(name==='analytics') setTimeout(()=>{ applyAnalyticsFilter(); },100);
+  if(name==='export'&&document.getElementById('export-date').value) showPreview(document.getElementById('export-date').value);
+  if(name==='maintenance') { if(maintTasks.length===0) loadMaintData().then(renderMaintPage); else setTimeout(renderMaintPage,50); }
+  if(name==='defaillances') setTimeout(renderDefaillancesPage,50);
+}
+
+// ══════════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════════
+function startClock(){
+  setInterval(()=>{
+    document.getElementById('live-clock').textContent=new Date().toTimeString().slice(0,8);
+  },1000);
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+let toastT;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ══════════════════════════════════════════
+// DÉMARRAGE
+// ══════════════════════════════════════════
+// ══════════════════════════════════════════
+// MODULE MAINTENANCE — DONNÉES & LOGIQUE
+// ══════════════════════════════════════════
+
+// Plan de maintenance par défaut (pré-chargé)
+const DEFAULT_TASKS = [
+  {id:'t1', equip:'Borne RFID #1 — Gradin 1', type:'📡', tache:'Nettoyage antenne et vérification fixation', intervalDays:7,  lastDone:null, history:[]},
+  {id:'t2', equip:'Borne RFID #2 — Gradin 2', type:'📡', tache:'Nettoyage antenne et vérification fixation', intervalDays:7,  lastDone:null, history:[]},
+  {id:'t3', equip:'Borne RFID #3 — Gradin 3', type:'📡', tache:'Nettoyage antenne et vérification fixation', intervalDays:7,  lastDone:null, history:[]},
+  {id:'t4', equip:'Borne RFID #1 — Gradin 1', type:'📡', tache:'Test de lecture — vérification portée signal', intervalDays:14, lastDone:null, history:[]},
+  {id:'t5', equip:'Borne RFID #2 — Gradin 2', type:'📡', tache:'Test de lecture — vérification portée signal', intervalDays:14, lastDone:null, history:[]},
+  {id:'t6', equip:'Borne RFID #3 — Gradin 3', type:'📡', tache:'Test de lecture — vérification portée signal', intervalDays:14, lastDone:null, history:[]},
+  {id:'t7', equip:'Lecteur antenne', type:'🔌', tache:'Vérification câblage et connexion PC', intervalDays:30, lastDone:null, history:[]},
+  {id:'t8', equip:'Antenne RFID principale', type:'📶', tache:'Calibration et test de couverture', intervalDays:30, lastDone:null, history:[]},
+  {id:'t9', equip:'Système complet', type:'⚙️', tache:'Mise à jour firmware bornes RFID', intervalDays:90, lastDone:null, history:[]},
+  {id:'t10',equip:'Système complet', type:'⚙️', tache:'Sauvegarde complète base de données', intervalDays:30, lastDone:null, history:[]},
+];
+
+let maintTasks = [];
+let defaillances = [];
+let activeAlerts = [];
+let pendingCheckTaskId = null;
+
+async function loadMaintData(){
+  try {
+    const t = await loadData('maint_tasks');
+    maintTasks = t && t.length ? t : JSON.parse(JSON.stringify(DEFAULT_TASKS));
+    const d = await loadData('defaillances');
+    defaillances = d || [];
+  } catch(e) {
+    maintTasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+    defaillances = [];
+  }
+}
+
+function saveMaintTasks(){ saveData('maint_tasks', maintTasks); }
+function saveDefaillances(){ saveData('defaillances', defaillances); }
+
+function resetMaintTasks(){
+  if(!confirm('Remettre les 10 tâches par défaut ? Toutes les tâches personnalisées et l\'historique seront supprimés.')) return;
+  maintTasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+  saveMaintTasks();
+  renderMaintPage();
+  activeAlerts = activeAlerts.filter(a=>!a.taskId);
+  renderAlertPanel();
+  showToast('🔄 Tâches remises par défaut !');
+}
+
+function resetMaintHistory(){
+  if(!confirm('Effacer tout l\'historique des validations ? Les tâches sont conservées.')) return;
+  maintTasks.forEach(t=>{ t.lastDone=null; t.history=[]; });
+  saveMaintTasks();
+  renderMaintPage();
+  activeAlerts = activeAlerts.filter(a=>!a.taskId);
+  renderAlertPanel();
+  showToast('🗑️ Historique effacé !');
+}
+
+// ── Calcul statut d'une tâche ──
+function getTaskStatus(task){
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(!task.lastDone) {
+    return {label:'En retard', cls:'overdue', daysLeft:-Infinity, nextDate:'Non réalisée'};
+  }
+  const last = new Date(task.lastDone); last.setHours(0,0,0,0);
+  const next = new Date(last); next.setDate(next.getDate() + task.intervalDays);
+  const diff = Math.ceil((next - today) / 86400000);
+  if(diff < 0)  return {label:'En retard',   cls:'overdue',  daysLeft:diff, nextDate:fmtDate(next)};
+  if(diff <= 7) return {label:'Cette semaine',cls:'due-soon', daysLeft:diff, nextDate:fmtDate(next)};
+  return       {label:'OK',               cls:'ok',       daysLeft:diff, nextDate:fmtDate(next)};
+}
+
+function wasDoneToday(task){
+  if(!task.lastDone) return false;
+  const d = new Date(task.lastDone);
+  const n = new Date();
+  return d.getDate()===n.getDate() && d.getMonth()===n.getMonth() && d.getFullYear()===n.getFullYear();
+}
+
+function fmtDate(d){ return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function fmtDateTime(d){ return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+
+
+// ── Suivi responsable ──
+function renderSuivi(){
+  const container = document.getElementById('suivi-container');
+  if(!container) return;
+  const role = currentUser && currentUser.role;
+  if(role !== 'responsable'){ container.innerHTML=''; return; }
+
+  // Lire le filtre mois
+  const monthInput = document.getElementById('maint-month-filter');
+  const filterVal = monthInput ? monthInput.value : '';
+  const now = new Date();
+  let refYear  = now.getFullYear();
+  let refMonth = now.getMonth();
+  if(filterVal) {
+    const parts = filterVal.split('-');
+    refYear  = parseInt(parts[0]);
+    refMonth = parseInt(parts[1]) - 1;
+  }
+
+  const monthLabel = new Date(refYear, refMonth, 1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+
+  // Tâches réalisées dans le mois de référence (via historique)
+  function doneInRefMonth(task){
+    if(task.history && task.history.length) {
+      return task.history.some(h => {
+        const d=new Date(h.date);
+        return d.getMonth()===refMonth && d.getFullYear()===refYear;
+      });
+    }
+    if(!task.lastDone) return false;
+    const d=new Date(task.lastDone);
+    return d.getMonth()===refMonth && d.getFullYear()===refYear;
+  }
+
+  const monthTasks = maintTasks.filter(doneInRefMonth);
+  const overdueTasks = maintTasks.filter(t => getTaskStatus(t).cls==='overdue');
+
+  // Group by technician (pour le mois de référence)
+  const byTech = {};
+  maintTasks.forEach(t => {
+    if(!t.history || !t.history.length) return;
+    t.history.forEach(h => {
+      const d = new Date(h.date);
+      if(d.getMonth()!==refMonth || d.getFullYear()!==refYear) return;
+      const tech = h.by || 'Inconnu';
+      if(!byTech[tech]) byTech[tech] = {done:0, tasks:[]};
+      byTech[tech].done++;
+      byTech[tech].tasks.push(t.tache.substring(0,35));
+    });
+  });
+
+  let html = `
+    <div style="margin-bottom:12px;padding:8px 12px;background:var(--blue-pale);border-radius:8px;font-size:12px;font-weight:700;color:var(--blue-mid);display:inline-block;">
+      📅 Période : ${monthLabel}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+      <div style="background:var(--green-pale);border:1px solid rgba(22,163,74,0.2);border-radius:var(--radius);padding:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;">✅ Réalisées</div>
+        <div style="font-size:32px;font-weight:800;color:var(--navy);font-family:var(--mono);">${monthTasks.length}<span style="font-size:14px;color:var(--gray-400)"> / ${maintTasks.length}</span></div>
+      </div>
+      <div style="background:${overdueTasks.length>0?'var(--red-pale)':'var(--green-pale)'};border:1px solid ${overdueTasks.length>0?'rgba(220,38,38,0.2)':'rgba(22,163,74,0.2)'};border-radius:var(--radius);padding:14px;">
+        <div style="font-size:11px;font-weight:700;color:${overdueTasks.length>0?'#dc2626':'var(--green)'};text-transform:uppercase;letter-spacing:1px;">🚨 En retard</div>
+        <div style="font-size:32px;font-weight:800;color:var(--navy);font-family:var(--mono);">${overdueTasks.length}</div>
+      </div>
+    </div>`;
+
+  if(Object.keys(byTech).length) {
+    html += `<div style="font-size:12px;font-weight:700;color:var(--gray-500);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Réalisations par technicien — ${monthLabel}</div>
+    <table class="suivi-table"><thead><tr><th>Technicien</th><th>Tâches réalisées</th><th>Statut</th></tr></thead><tbody>`;
+    Object.entries(byTech).forEach(([tech, info]) => {
+      html += `<tr>
+        <td><strong>${tech}</strong></td>
+        <td><span style="font-family:var(--mono);font-weight:800;color:var(--navy);">${info.done}</span></td>
+        <td><span class="check-done">✅</span></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+  }
+
+  if(overdueTasks.length) {
+    html += `<div style="margin-top:14px;"><div style="font-size:12px;font-weight:700;color:#dc2626;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">🚨 Tâches non réalisées (en retard)</div>`;
+    overdueTasks.forEach(t => {
+      html += `<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--red-pale);border-radius:8px;margin-bottom:6px;font-size:13px;">
+        <span class="check-pending">✗</span>
+        <div><strong>${t.equip}</strong> — ${t.tache}<br><span style="font-size:11px;color:var(--gray-400);">Jamais réalisée ou en retard</span></div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  if(!Object.keys(byTech).length && !overdueTasks.length) {
+    html += '<p style="color:var(--gray-400);font-size:13px;text-align:center;padding:16px;">Aucune donnée de réalisation disponible.</p>';
+  }
+
+  container.innerHTML = html;
+}
+
+// ── Rendu page maintenance ──
+function renderMaintPage(){
+  // Lire le filtre mois
+  const monthInput = document.getElementById('maint-month-filter');
+  const filterVal = monthInput ? monthInput.value : ''; // format "YYYY-MM" ou vide
+  let filterYear = null, filterMonth = null;
+  if(filterVal) {
+    const parts = filterVal.split('-');
+    filterYear = parseInt(parts[0]);
+    filterMonth = parseInt(parts[1]) - 1; // 0-indexed
+  }
+
+  // Afficher/masquer le bouton clear
+  const clearBtn = document.getElementById('maint-month-clear');
+  if(clearBtn) clearBtn.style.display = filterVal ? 'inline' : 'none';
+
+  // Initialiser le filtre sur le mois courant si vide au premier rendu
+  if(!filterVal && monthInput && !monthInput._initialized) {
+    monthInput._initialized = true;
+    const now = new Date();
+    monthInput.value = now.getFullYear()+'-'+(String(now.getMonth()+1).padStart(2,'0'));
+    renderMaintPage(); return;
+  }
+
+  const now = new Date();
+  const refYear  = filterYear  !== null ? filterYear  : now.getFullYear();
+  const refMonth = filterMonth !== null ? filterMonth : now.getMonth();
+
+  // Déterminer si une tâche a été réalisée dans le mois de référence
+  function doneInRefMonth(task){
+    if(!task.lastDone) return false;
+    const d = new Date(task.lastDone);
+    return d.getMonth()===refMonth && d.getFullYear()===refYear;
+  }
+
+  // Trouver la réalisation dans le mois de référence (dans l'historique)
+  function getRefMonthEntry(task){
+    if(!task.history || !task.history.length) return null;
+    return task.history.slice().reverse().find(h => {
+      const d = new Date(h.date);
+      return d.getMonth()===refMonth && d.getFullYear()===refYear;
+    }) || null;
+  }
+
+  // Calculer les KPIs pour le mois de référence
+  let overdue=0, soon=0, doneMonth=0;
+  maintTasks.forEach(t => {
+    const s = getTaskStatus(t);
+    if(s.cls==='overdue') overdue++;
+    if(s.cls==='due-soon') soon++;
+    if(doneInRefMonth(t) || getRefMonthEntry(t)) doneMonth++;
+  });
+
+  document.getElementById('mk-overdue').textContent = overdue;
+  document.getElementById('mk-soon').textContent = soon;
+  document.getElementById('mk-done').textContent = doneMonth;
+  document.getElementById('mk-total').textContent = maintTasks.length;
+
+  // Afficher le label du mois sélectionné
+  const monthLabel = new Date(refYear, refMonth, 1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  document.getElementById('mk-done').closest('.maint-kpi').querySelector('.maint-kpi-lbl').textContent = 'Réalisées — '+monthLabel;
+
+  // Barre de progression du mois
+  const pct = maintTasks.length ? Math.round((doneMonth/maintTasks.length)*100) : 0;
+  const existingBar = document.getElementById('maint-month-progress');
+  const progressHtml = `
+    <div id="maint-month-progress" style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow-sm);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:700;color:var(--navy);">📊 Avancement — <span style="color:var(--blue-mid);">${monthLabel}</span></span>
+        <span style="font-family:var(--mono);font-size:20px;font-weight:800;color:${pct===100?'var(--green)':pct>=50?'var(--blue-mid)':'var(--orange)'}">${pct}%</span>
+      </div>
+      <div style="background:var(--gray-100);border-radius:8px;height:12px;overflow:hidden;">
+        <div style="height:100%;border-radius:8px;background:${pct===100?'var(--green)':pct>=50?'var(--blue-mid)':'var(--orange)'};width:${pct}%;transition:width .6s ease;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:7px;">
+        <span style="font-size:12px;color:var(--gray-500);">${doneMonth} tâche(s) réalisée(s) sur ${maintTasks.length}</span>
+        <span style="font-size:12px;color:var(--gray-400);">${maintTasks.length-doneMonth} restante(s)</span>
+      </div>
+    </div>`;
+
+  // Insérer ou remplacer la barre de progression
+  const container = document.getElementById('maint-tasks-container');
+  const prevBar = document.getElementById('maint-month-progress');
+  if(prevBar) prevBar.remove();
+  container.insertAdjacentHTML('beforebegin', progressHtml);
+
+  // Construire la liste des tâches
+  const groups = {};
+  maintTasks.forEach(t => {
+    if(!groups[t.equip]) groups[t.equip] = [];
+    groups[t.equip].push(t);
+  });
+
+  let html = '';
+  Object.entries(groups).forEach(([equip, tasks]) => {
+    html += `<div class="maint-section"><div class="maint-section-title">${tasks[0].type} ${equip}</div>`;
+    tasks.forEach(t => {
+      const s = getTaskStatus(t);
+      const doneToday = wasDoneToday(t);
+      const refEntry = getRefMonthEntry(t);
+      const doneRef = doneInRefMonth(t) || !!refEntry;
+
+      // Pour l'affichage de la carte : si on filtre un mois passé, on montre si c'était fait ce mois-là
+      const isCurrentMonth = refMonth===now.getMonth() && refYear===now.getFullYear();
+      const cardCls = isCurrentMonth ? (doneToday ? 'done-today' : s.cls) : (doneRef ? 'done-today' : s.cls);
+      const checkCls = isCurrentMonth ? (doneToday ? 'checked' : '') : (doneRef ? 'checked' : '');
+      const checkContent = (isCurrentMonth ? doneToday : doneRef) ? '✓' : '';
+
+      const daysText = s.cls==='overdue'
+        ? (s.daysLeft===-Infinity ? 'Jamais réalisée' : `Retard de ${Math.abs(s.daysLeft)} jour(s)`)
+        : `Dans ${s.daysLeft} jour(s)`;
+
+      // Dernière réalisation dans le mois de référence ou dernière globale
+      let lastText;
+      if(refEntry) {
+        lastText = `Réalisée le ${fmtDateTime(refEntry.date)}${refEntry.by ? ' · par '+refEntry.by : ''}`;
+      } else if(doneInRefMonth(t)) {
+        lastText = `Réalisée le ${fmtDateTime(t.lastDone)}${t.history.length>0?' · par '+t.history[t.history.length-1].by:''}`;
+      } else if(!doneRef && !isCurrentMonth) {
+        lastText = `<span style="color:#dc2626;font-weight:700;">✗ Non réalisée ce mois</span>`;
+      } else {
+        lastText = t.lastDone
+          ? `Dernière fois : ${fmtDateTime(t.lastDone)}${t.history.length>0?' · par '+t.history[t.history.length-1].by:''}`
+          : 'Jamais réalisée';
+      }
+
+      const badgeCls = (isCurrentMonth?doneToday:doneRef) ? 'done' : s.cls;
+      const badgeLabel = (isCurrentMonth?doneToday:doneRef) ? '✅ Fait' : '⏱ '+s.label;
+
+      html += `
+        <div class="task-card ${cardCls}" id="tc-${t.id}">
+          <div class="task-check ${checkCls}" onclick="onTaskCheck('${t.id}')">${checkContent}</div>
+          <div style="flex:1;">
+            <div class="task-title">${t.tache}</div>
+            <div class="task-meta">Fréquence : tous les <strong>${t.intervalDays} jour(s)</strong> · Prochaine : <strong>${s.nextDate}</strong></div>
+            <div class="task-due ${s.cls}">${daysText}</div>
+            <div class="task-history">${lastText}</div>
+          </div>
+          <div>
+            <span class="task-status-badge ${badgeCls}">${badgeLabel}</span>
+            <div style="text-align:right;margin-top:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+              <button onclick="showTaskHistory('${t.id}')" style="font-size:11px;color:var(--gray-400);background:none;border:none;cursor:pointer;">📜 Historique</button>
+              <button onclick="openEditTaskModal('${t.id}')" style="font-size:11px;color:var(--blue-mid);background:var(--blue-pale);border:1px solid rgba(37,99,235,0.2);border-radius:6px;padding:3px 9px;cursor:pointer;font-weight:700;">✏️ Modifier</button>
+              <button onclick="deleteTask('${t.id}')" style="font-size:11px;color:#dc2626;background:#fee2e2;border:1px solid rgba(220,38,38,0.2);border-radius:6px;padding:3px 9px;cursor:pointer;font-weight:700;">🗑️ Supprimer</button>
+            </div>
+          </div>
+        </div>`;
+    });
+    html += '</div>';
+  });
+  container.innerHTML = html;
+  updateMaintBadge(overdue+soon);
+  renderSuivi();
+}
+
+// ── Check maintenance ──
+function onTaskCheck(taskId){
+  const task = maintTasks.find(t=>t.id===taskId);
+  if(!task) return;
+  if(wasDoneToday(task)){ showToast('✅ Déjà réalisée aujourd\'hui !'); return; }
+  pendingCheckTaskId = taskId;
+  document.getElementById('maint-check-body').innerHTML = `
+    <div style="background:var(--blue-pale);border:1px solid rgba(37,99,235,0.15);border-radius:var(--radius);padding:14px;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);">${task.type} ${task.equip}</div>
+      <div style="font-size:14px;color:var(--gray-700);margin-top:4px;">${task.tache}</div>
+    </div>`;
+  const nameInput = document.getElementById('mcheck-by');
+  const isChef = currentUser && currentUser.role === 'chef';
+  nameInput.value = currentUser ? currentUser.name : '';
+  nameInput.readOnly = isChef;
+  nameInput.style.background = isChef ? 'var(--gray-100)' : '';
+  nameInput.style.color = isChef ? 'var(--navy)' : '';
+  document.getElementById('mcheck-obs').value = '';
+  document.getElementById('modal-maint-check').classList.add('open');
+}
+
+function confirmMaintCheck(){
+  const task = maintTasks.find(t=>t.id===pendingCheckTaskId);
+  if(!task) return;
+  const byInput = document.getElementById('mcheck-by');
+  const by = byInput.value.trim() || (currentUser ? currentUser.name : 'Technicien');
+  const obs = document.getElementById('mcheck-obs').value.trim();
+  const now = new Date().toISOString();
+  task.lastDone = now;
+  task.history.push({date:now, by, obs});
+  saveMaintTasks();
+  document.getElementById('modal-maint-check').classList.remove('open');
+  renderMaintPage();
+  // remove alert if existed
+  activeAlerts = activeAlerts.filter(a=>a.taskId!==pendingCheckTaskId);
+  renderAlertPanel();
+  showToast(`✅ Maintenance validée par ${by} — ${task.tache.substring(0,40)}`);
+}
+
+// ── Historique tâche ──
+function showTaskHistory(taskId){
+  const task = maintTasks.find(t=>t.id===taskId);
+  if(!task) return;
+  const hist = task.history.slice(-5).reverse();
+  let html = `<div class="m-title">📜 Historique — ${task.tache}</div>`;
+  if(!hist.length){ html += '<p style="color:var(--gray-400);font-size:13px;">Aucun historique enregistré.</p>'; }
+  hist.forEach(h=>{
+    html += `<div style="padding:10px 0;border-bottom:1px solid var(--gray-100);">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);">✅ ${fmtDateTime(h.date)} — ${h.by}</div>
+      ${h.obs?`<div style="font-size:12px;color:var(--gray-500);margin-top:3px;">💬 ${h.obs}</div>`:''}
+    </div>`;
+  });
+  html += `<button class="btn-ghost" onclick="document.getElementById('modal-hist').classList.remove('open')" style="width:100%;margin-top:16px;">Fermer</button>`;
+  let m = document.getElementById('modal-hist');
+  if(!m){
+    m = document.createElement('div');
+    m.id='modal-hist';
+    m.className='m-overlay';
+    m.innerHTML=`<div class="m-box" id="modal-hist-box"></div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+  }
+  document.getElementById('modal-hist-box').innerHTML = html;
+  m.classList.add('open');
+}
+
+// ── Ajouter tâche ──
+function openAddTaskModal(){
+  if(currentUser && currentUser.role==='chef'){ showToast('⛔ Accès réservé au responsable'); return; }
+  let m = document.getElementById('modal-add-task');
+  if(!m){
+    m = document.createElement('div');
+    m.id='modal-add-task'; m.className='m-overlay';
+    m.innerHTML=`<div class="m-box">
+      <div class="m-title">➕ Nouvelle tâche de maintenance</div>
+      <div class="field"><label>Équipement</label>
+        <select id="at-equip" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+          <option value="Borne RFID #1 — Gradin 1">📡 Borne RFID #1 — Gradin 1</option>
+          <option value="Borne RFID #2 — Gradin 2">📡 Borne RFID #2 — Gradin 2</option>
+          <option value="Borne RFID #3 — Gradin 3">📡 Borne RFID #3 — Gradin 3</option>
+          <option value="Antenne RFID principale">📶 Antenne RFID principale</option>
+          <option value="Lecteur antenne">🔌 Lecteur antenne</option>
+          <option value="Système complet">⚙️ Système complet</option>
+        </select>
+      </div>
+      <div class="field"><label>Description de la tâche</label>
+        <input type="text" id="at-tache" placeholder="Ex: Nettoyage antenne..." style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+      </div>
+      <div class="field"><label>Fréquence (jours)</label>
+        <select id="at-freq" style="width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:14px;font-family:var(--font);outline:none;">
+          <option value="7">Hebdomadaire — 7 jours</option>
+          <option value="14">Bimensuel — 14 jours</option>
+          <option value="30">Mensuel — 30 jours</option>
+          <option value="60">Bimestriel — 60 jours</option>
+          <option value="90">Trimestriel — 90 jours</option>
+          <option value="180">Semestriel — 180 jours</option>
+          <option value="365">Annuel — 365 jours</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button class="btn-main" onclick="saveNewTask()" style="flex:1;">Ajouter</button>
+        <button class="btn-ghost" onclick="document.getElementById('modal-add-task').classList.remove('open')" style="flex:1;margin-top:0;">Annuler</button>
+      </div>
+    </div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+  }
+  m.classList.add('open');
+}
+
+function saveNewTask(){
+  const equip = document.getElementById('at-equip').value;
+  const tache = document.getElementById('at-tache').value.trim();
+  const freq  = parseInt(document.getElementById('at-freq').value);
+  if(!tache){ showToast('⚠️ Saisissez une description'); return; }
+  const icons = {'Borne RFID':'📡','Antenne':'📶','Lecteur':'🔌','Système':'⚙️','Camion':'🚛'};
+  const typeIcon = Object.entries(icons).find(([k])=>equip.includes(k))?.[1] || '⚙️';
+  maintTasks.push({id:'t'+Date.now(), equip, type:typeIcon, tache, intervalDays:freq, lastDone:null, history:[]});
+  saveMaintTasks();
+  document.getElementById('modal-add-task').classList.remove('open');
+  renderMaintPage();
+  showToast('➕ Tâche ajoutée !');
+}
+
+// ── Défaillances ──
+function renderDefaillancesPage(){
+  const open = defaillances.filter(d=>d.statut!=='resolue');
+  const critique = defaillances.filter(d=>d.gravite==='critique'&&d.statut!=='resolue');
+  const resolved = defaillances.filter(d=>d.statut==='resolue');
+  document.getElementById('dk-open').textContent = open.length;
+  document.getElementById('dk-critique').textContent = critique.length;
+  document.getElementById('dk-resolved').textContent = resolved.length;
+  document.getElementById('dk-total').textContent = defaillances.length;
+
+  let html = '';
+  const sorted = [...defaillances].sort((a,b)=>{
+    const order={critique:0,majeure:1,mineure:2};
+    if(a.statut==='resolue'&&b.statut!=='resolue') return 1;
+    if(b.statut==='resolue'&&a.statut!=='resolue') return -1;
+    return (order[a.gravite]||2)-(order[b.gravite]||2);
+  });
+  if(!sorted.length){
+    html='<div class="card" style="text-align:center;padding:40px;color:var(--gray-400);">✅ Aucune défaillance enregistrée</div>';
+  } else {
+    sorted.forEach(d=>{
+      const g = d.statut==='resolue'?'resolue':d.gravite;
+      const gLabel = {critique:'🔴 Critique',majeure:'🟠 Majeure',mineure:'🟡 Mineure',resolue:'✅ Résolue'}[g]||g;
+      html+=`<div class="def-card ${g}">
+        <div class="def-header">
+          <span class="def-badge ${g}">${gLabel}</span>
+          <span style="font-size:12px;color:var(--gray-400);font-family:var(--mono);">${fmtDateTime(d.date)}</span>
+        </div>
+        <div class="def-title">${d.equip}</div>
+        <div class="def-meta">📝 ${d.desc}</div>
+        ${d.action?`<div class="def-action">🔧 Action : ${d.action}</div>`:''}
+        <div style="font-size:11px;color:var(--gray-400);margin-top:6px;">Signalé par : <strong>${d.by||'—'}</strong></div>
+        ${d.statut==='resolue'
+          ?`<div style="font-size:11px;color:var(--green);margin-top:6px;font-weight:700;">✅ Résolue le ${fmtDate(d.resolvedAt)} par ${d.resolvedBy||'—'}</div>`
+          :`<button class="btn-resolve resp-only" onclick="resolveDefaillance('${d.id}')">✅ Marquer comme résolue</button><span class="chef-only" style="font-size:11px;color:var(--gray-400);margin-top:6px;display:inline-block;">⏳ En attente de résolution par le responsable</span>`}
+      </div>`;
+    });
+  }
+  document.getElementById('def-list-container').innerHTML = html;
+}
+
+function saveDefaillance(){
+  if(currentUser && currentUser.role==='responsable'){ showToast('⛔ Réservé au Chef de carrière'); return; }
+  const equip   = document.getElementById('def-equip').value;
+  const desc    = document.getElementById('def-desc').value.trim();
+  const gravite = document.getElementById('def-gravite').value;
+  const action  = document.getElementById('def-action').value.trim();
+  const by      = document.getElementById('def-by').value.trim();
+  if(!equip||!desc){ showToast('⚠️ Remplissez équipement et description'); return; }
+  const def = {id:'d'+Date.now(), equip, desc, gravite, action, by, statut:'ouverte', date:new Date().toISOString()};
+  defaillances.unshift(def);
+  saveDefaillances();
+  // Créer alerte
+  addAlert({type:'urgent', title:'⚠️ Nouvelle défaillance '+gravite, sub:equip+' — '+desc.substring(0,50), taskId:null, defId:def.id});
+  document.getElementById('modal-defaillance').classList.remove('open');
+  renderDefaillancesPage();
+  showToast('⚠️ Défaillance enregistrée !');
+}
+
+function resolveDefaillance(id){
+  if(currentUser && currentUser.role==='chef'){ showToast('⛔ Réservé au Responsable'); return; }
+  const by = prompt('Résolu par (nom du technicien) :') || 'Technicien';
+  const def = defaillances.find(d=>d.id===id);
+  if(!def) return;
+  def.statut='resolue';
+  def.resolvedAt=new Date().toISOString();
+  def.resolvedBy=by;
+  saveDefaillances();
+  activeAlerts = activeAlerts.filter(a=>a.defId!==id);
+  renderAlertPanel();
+  renderDefaillancesPage();
+  showToast('✅ Défaillance marquée résolue !');
+}
+
+// ── SYSTÈME D'ALERTES ──
+function addAlert(alert){
+  alert.id = 'a'+Date.now()+Math.random();
+  alert.time = new Date().toISOString();
+  activeAlerts.unshift(alert);
+  renderAlertPanel();
+}
+
+function renderAlertPanel(){
+  const list = document.getElementById('alert-list');
+  const count = document.getElementById('alert-count');
+  const bell = document.getElementById('alert-bell');
+  if(!activeAlerts.length){
+    list.innerHTML='<div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px;">✅ Aucune alerte active</div>';
+    count.style.display='none';
+    bell.classList.remove('has-alerts');
+    document.getElementById('maint-badge').style.display='none';
+    return;
+  }
+  count.textContent = activeAlerts.length;
+  count.style.display='inline-block';
+  bell.classList.add('has-alerts');
+  const badge = document.getElementById('maint-badge');
+  badge.style.display='inline-block';
+  badge.textContent=activeAlerts.length;
+  list.innerHTML = activeAlerts.map(a=>`
+    <div class="alert-item ${a.type}">
+      <div class="ai-dot"></div>
+      <div style="flex:1;">
+        <div class="ai-title">${a.title}</div>
+        <div class="ai-sub">${a.sub}</div>
+        <div class="ai-time">${fmtDateTime(a.time)}</div>
+        <button class="btn-ack" onclick="acknowledgeAlert('${a.id}')">Acquitter</button>
+      </div>
+    </div>`).join('');
+}
+
+function acknowledgeAlert(id){
+  activeAlerts = activeAlerts.filter(a=>a.id!==id);
+  renderAlertPanel();
+}
+
+function acknowledgeAll(){
+  activeAlerts = [];
+  renderAlertPanel();
+  toggleAlertPanel();
+  showToast('✅ Toutes les alertes acquittées');
+}
+
+function toggleAlertPanel(){
+  const p = document.getElementById('alert-panel');
+  p.classList.toggle('open');
+}
+
+// Fermer panel alertes si clic extérieur
+document.addEventListener('click', e=>{
+  const panel = document.getElementById('alert-panel');
+  const bell = document.getElementById('alert-bell');
+  if(panel&&bell&&!panel.contains(e.target)&&!bell.contains(e.target)){
+    panel.classList.remove('open');
+  }
+});
+
+// ── Vérification automatique des alertes ──
+function checkMaintenanceAlerts(){
+  const urgentAlreadyAlerted = new Set(activeAlerts.map(a=>a.taskId).filter(Boolean));
+  maintTasks.forEach(t=>{
+    const s = getTaskStatus(t);
+    if((s.cls==='overdue'||s.cls==='due-soon') && !urgentAlreadyAlerted.has(t.id) && !wasDoneToday(t)){
+      addAlert({
+        type: s.cls==='overdue'?'urgent':'warning',
+        title: s.cls==='overdue' ? '🚨 Maintenance en retard' : '⏰ Maintenance à prévoir',
+        sub: t.equip+' — '+t.tache,
+        taskId: t.id,
+        defId: null
+      });
+    }
+  });
+}
+
+// ── Badge maintenance dans sidebar ──
+function updateMaintBadge(count){
+  const badge = document.getElementById('maint-badge');
+  if(count>0){ badge.style.display='inline-block'; badge.textContent=count; }
+  else badge.style.display='none';
+}
+
+// ── Init maintenance ──
+async function initMaintenance(){
+  await loadMaintData();
+  checkMaintenanceAlerts();
+  // Re-check toutes les heures
+  setInterval(()=>{ checkMaintenanceAlerts(); }, 3600000);
+}
+
+initData();
+initMaintenance();
+</script>
+</body>
+</html>
